@@ -1,0 +1,34 @@
+# Data contract: Logistik (trucking dan penerimaan gudang/depo, file Excel)
+sumber: logistik
+lini_bisnis: Arunika Logistik
+pemilik: Tim Trucking dan Gudang
+kontak_pemilik: logistik-ops@contoh.invalid
+deskripsi: Trip trucking terminal ke gudang, penerimaan di gudang, kosong dikembalikan, dan kapasitas gudang.
+jadwal_update: harian 05.30 WIB (Excel diunggah tim logistik)
+batas_telat_jam: 48
+dataset:
+  - nama: trucking
+    tabel_bronze: logistik_trucking
+    koneksi: {tipe: excel, path: logistik/logistik.xlsx, sheet: trucking}
+    kolom:
+      - {nama: trip_id, tipe: string, wajib: true}
+      - {nama: container_no, tipe: string, wajib: true}
+      - {nama: gudang, tipe: string, wajib: true}
+      - {nama: plat_truk, tipe: string, wajib: false}
+      - {nama: jadwal_antar, tipe: timestamp, wajib: true}
+      - {nama: aktual_antar, tipe: timestamp, wajib: false}
+      - {nama: status, tipe: string, wajib: true}
+  - nama: gudang
+    tabel_bronze: logistik_gudang
+    koneksi: {tipe: excel, path: logistik/logistik.xlsx, sheet: gudang}
+    kolom:
+      - {nama: container_no, tipe: string, wajib: true}
+      - {nama: gudang, tipe: string, wajib: true}
+      - {nama: tiba_ts, tipe: timestamp, wajib: true}
+      - {nama: kosong_kembali_ts, tipe: timestamp, wajib: false}
+  - nama: kapasitas
+    tabel_bronze: logistik_kapasitas
+    koneksi: {tipe: excel, path: logistik/logistik.xlsx, sheet: kapasitas}
+    kolom:
+      - {nama: gudang, tipe: string, wajib: true}
+      - {nama: kapasitas_box, tipe: integer, wajib: true}

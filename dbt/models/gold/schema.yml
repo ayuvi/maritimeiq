@@ -1,0 +1,140 @@
+version: 2
+
+models:
+  - name: perjalanan_kontainer
+    description: 1 baris per kontainer. Perjalanan lintas lini (kapal, terminal, gudang) digabung lewat nomor kontainer.
+    columns:
+      - name: container_no
+        description: Nomor kontainer ISO 6346 (huruf besar, tanpa spasi).
+        data_tests: [unique, not_null]
+      - name: ukuran_ft
+        description: Ukuran kontainer, 20 atau 40 kaki.
+      - name: voyage_id
+        description: Kode voyage kapal yang membawa kontainer.
+      - name: kapal
+        description: Nama kapal.
+      - name: pol
+        description: Kode pelabuhan muat (UN/LOCODE).
+      - name: pod
+        description: Kode pelabuhan bongkar (UN/LOCODE).
+      - name: eta
+        description: Estimasi tiba kapal di pod.
+      - name: ata
+        description: Waktu tiba aktual kapal di pod.
+      - name: discharge_ts
+        description: Waktu kontainer dibongkar di terminal.
+      - name: gate_out_ts
+        description: Waktu kontainer keluar gerbang terminal (kosong bila masih di terminal).
+      - name: gudang
+        description: Gudang/depo tujuan.
+      - name: tiba_gudang_ts
+        description: Waktu kontainer diterima di gudang.
+      - name: kosong_kembali_ts
+        description: Waktu kontainer kosong dikembalikan.
+      - name: dwelling_time_hari
+        description: Hari dari bongkar sampai gate out; bila belum gate out, dihitung sampai waktu data (lihat dwelling_berjalan).
+        data_tests:
+          - tidak_negatif
+      - name: dwelling_berjalan
+        description: True bila kontainer masih di terminal sehingga dwelling time belum final.
+      - name: status_terakhir
+        description: "Posisi terakhir: di kapal, kapal sudah tiba, di terminal, di jalan ke gudang, di gudang, kosong dikembalikan."
+  - name: kinerja_terminal_harian
+    description: Kinerja terminal per hari (box/TEU dibongkar dan dimuat, rata-rata waktu sandar).
+    columns:
+      - name: terminal
+        description: Kode terminal (UN/LOCODE).
+        data_tests:
+          - accepted_values: {values: ['IDJKT', 'IDSUB', 'IDBLW', 'IDMAK']}
+      - name: tanggal
+        description: Tanggal operasi.
+        data_tests: [not_null]
+      - name: box_dibongkar
+        description: Jumlah kontainer dibongkar.
+      - name: teu_dibongkar
+        description: TEU dibongkar (40 kaki = 2 TEU).
+      - name: box_dimuat
+        description: Jumlah kontainer dimuat (dari panggilan kapal pada tanggal sandar).
+      - name: teu_dimuat
+        description: TEU dimuat.
+      - name: jumlah_sandar
+        description: Jumlah kapal yang sandar pada tanggal itu.
+      - name: rata_waktu_sandar_jam
+        description: Rata-rata jam kapal berada di dermaga (sandar sampai tolak).
+  - name: ketepatan_voyage
+    description: Ketepatan jadwal tiba tiap voyage yang sudah tiba. selisih_jam positif = terlambat.
+    columns:
+      - name: voyage_id
+        description: Kode voyage.
+        data_tests: [unique, not_null]
+      - name: kapal
+        description: Nama kapal.
+      - name: rute
+        description: Rute dalam nama pelabuhan.
+      - name: pol
+        description: Kode pelabuhan muat.
+      - name: pod
+        description: Kode pelabuhan bongkar.
+      - name: eta
+        description: Estimasi tiba.
+      - name: ata
+        description: Tiba aktual.
+      - name: selisih_jam
+        description: ATA dikurangi ETA dalam jam (positif = terlambat).
+      - name: status
+        description: tepat (selisih sampai 6 jam), terlambat, atau lebih awal.
+        data_tests:
+          - accepted_values: {values: ['tepat', 'terlambat', 'lebih awal']}
+      - name: minggu_ata
+        description: Tanggal Senin pada minggu ATA.
+  - name: pengiriman_darat_harian
+    description: Pengiriman darat per gudang per hari (trip, keterlambatan, utilisasi gudang).
+    columns:
+      - name: tanggal
+        description: Tanggal.
+      - name: gudang
+        description: Kode gudang/depo.
+      - name: jumlah_trip
+        description: Trip trucking berdasarkan tanggal jadwal.
+      - name: trip_terlambat
+        description: Trip yang tiba setelah jadwal.
+      - name: rata_keterlambatan_menit
+        description: Rata-rata menit terlambat (hanya trip terlambat).
+      - name: box_di_gudang
+        description: Kontainer yang ada di gudang pada akhir hari.
+      - name: kapasitas_box
+        description: Kapasitas gudang dalam box.
+      - name: utilisasi_persen
+        description: box_di_gudang dibagi kapasitas, dalam persen.
+        data_tests:
+          - tidak_negatif
+  - name: risiko_demurrage
+    description: Kontainer yang lewat atau hampir lewat free time, dengan estimasi biaya demurrage (di terminal) dan detention (kosong belum kembali). Tarif ilustrasi.
+    columns:
+      - name: risiko_id
+        description: Gabungan container_no dan jenis_risiko.
+        data_tests: [unique, not_null]
+      - name: container_no
+        description: Nomor kontainer.
+      - name: ukuran_ft
+        description: Ukuran kontainer.
+      - name: terminal
+        description: Terminal tempat kontainer dibongkar.
+      - name: jenis_risiko
+        description: demurrage atau detention.
+      - name: discharge_ts
+        description: Waktu dibongkar.
+      - name: gate_out_ts
+        description: Waktu gate out.
+      - name: free_time_berakhir
+        description: Tanggal free time berakhir.
+      - name: hari_tersisa
+        description: Hari tersisa sampai free time berakhir (negatif = sudah lewat).
+      - name: status
+        description: lewat free time, atau mendekati (berakhir dalam 3 hari).
+      - name: hari_kena_biaya
+        description: Hari yang sudah kena biaya sampai waktu data.
+      - name: estimasi_biaya_rp
+        description: Estimasi biaya (rupiah) yang sudah berjalan.
+      - name: estimasi_biaya_3_hari_rp
+        description: Estimasi biaya (rupiah) bila kontainer masih belum keluar/kembali 3 hari lagi.

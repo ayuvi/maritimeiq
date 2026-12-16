@@ -1,0 +1,35 @@
+[0m02:22:35  Running with dbt=1.12.8
+[0m02:22:35  Registered adapter: duckdb=1.11.1
+[0m02:22:35  Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m02:22:36  [[33mWARNING[0m][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+functionality
+Found top-level arguments to test `data_terbaru` defined on 'voyage' in package
+'ide14' (models/silver/schema.yml). Arguments to generic tests should be nested
+under the `arguments` property.
+[0m02:22:36  Found 19 models, 2 seeds, 34 data tests, 7 sources, 519 macros
+ide14.silver.gudang
+ide14.silver.gudang_diperiksa
+ide14.silver.kapasitas_gudang
+ide14.silver.karantina
+ide14.gold.ketepatan_voyage
+ide14.gold.kinerja_terminal_harian
+ide14.silver.manifest
+ide14.silver.manifest_diperiksa
+ide14.gold.pengiriman_darat_harian
+ide14.gold.perjalanan_kontainer
+ide14.gold.risiko_demurrage
+ide14.silver.terminal_berth
+ide14.silver.terminal_berth_diperiksa
+ide14.silver.terminal_events
+ide14.silver.terminal_events_diperiksa
+ide14.silver.trucking
+ide14.silver.trucking_diperiksa
+ide14.silver.voyage
+ide14.silver.voyage_diperiksa
+[0m02:22:36  [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- MissingArgumentsPropertyInGenericTestDeprecation: 13 occurrences
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.

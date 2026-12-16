@@ -1,0 +1,10 @@
+services:
+  n8n:
+    networks:
+      - default
+      - maritimeiq_backend
+
+networks:
+  maritimeiq_backend:
+    external: true
+    name: maritimeiq-docker_default

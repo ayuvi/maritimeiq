@@ -1,0 +1,20 @@
+===== CORRUPTED PIPELINE HISTORY =====
+{
+    "status": "failed",
+    "run_id": "c2277f7b-b43a-45e3-a027-4fafbd1c14b5",
+    "scenario": "rusak",
+    "data_per": "2026-12-14 07:03:00",
+    "error": "Silver quality tests failed: exit code 1",
+    "serving_available": true,
+    "publication": "blocked",
+    "duration_seconds": 11.25,
+    "finished_at": "2026-12-16T07:19:12.363472+00:00"
+}
+
+===== CORRUPTED DBT TEST DETAILS =====
+[0m14:19:07.647961 [info ] [MainThread]: Done. PASS=14 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=14
+[0m14:19:10.765540 [error] [Thread-1 (]: 2 of 23 FAIL 1 accepted_values_terminal_events_event_type__DISCHARGE__GATE_OUT . [[31mFAIL 1[0m in 0.01s]
+[0m14:19:10.882489 [error] [Thread-1 (]: 17 of 23 FAIL 1 relationships_terminal_events_container_no__container_no__ref_manifest_  [[31mFAIL 1[0m in 0.01s]
+[0m14:19:10.950080 [error] [MainThread]:   Got 1 result, configured to fail if != 0
+[0m14:19:10.950642 [error] [MainThread]:   Got 1 result, configured to fail if != 0
+[0m14:19:10.951066 [info ] [MainThread]: Done. PASS=21 WARN=0 ERROR=2 SKIP=0 NO-OP=0 REUSED=0 TOTAL=23

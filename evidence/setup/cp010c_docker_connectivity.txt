@@ -1,0 +1,8 @@
+URL: http://host.docker.internal:8002/health
+HTTP: 200
+Body: {"status":"healthy","serving_available":true,"data_per":"2026-12-14 07:03:00","latest_pipeline_status":"success"}
+[PASS] Host connectivity
+URL: http://host.lima.internal:8002/health
+HTTP: 200
+Body: {"status":"healthy","serving_available":true,"data_per":"2026-12-14 07:03:00","latest_pipeline_status":"success"}
+[PASS] Host connectivity

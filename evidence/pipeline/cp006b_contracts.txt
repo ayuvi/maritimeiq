@@ -1,0 +1,76 @@
+===== MARITIMEIQ DATA CONTRACTS =====
+
+Source: logistik
+Business: Arunika Logistik
+Owner: Tim Trucking dan Gudang
+Schedule: harian 05.30 WIB (Excel diunggah tim logistik)
+Freshness SLA: 48 hours
+
+  Dataset: trucking
+  Target: bronze.logistik_trucking
+  Connector: excel
+  Columns: 7
+  Path: logistik/logistik.xlsx
+  Sheet: trucking
+  Required: trip_id, container_no, gudang, jadwal_antar, status
+
+  Dataset: gudang
+  Target: bronze.logistik_gudang
+  Connector: excel
+  Columns: 4
+  Path: logistik/logistik.xlsx
+  Sheet: gudang
+  Required: container_no, gudang, tiba_ts
+
+  Dataset: kapasitas
+  Target: bronze.logistik_kapasitas
+  Connector: excel
+  Columns: 2
+  Path: logistik/logistik.xlsx
+  Sheet: kapasitas
+  Required: gudang, kapasitas_box
+
+Source: shipping
+Business: Arunika Shipping
+Owner: Tim Perencanaan Voyage
+Schedule: harian 05.30 WIB
+Freshness SLA: 48 hours
+
+  Dataset: voyages
+  Target: bronze.shipping_voyages
+  Connector: rest
+  Columns: 8
+  URL: http://127.0.0.1:8001/voyages
+  Required: voyage_id, kapal, pol, pod, eta
+
+  Dataset: manifest
+  Target: bronze.shipping_manifest
+  Connector: rest
+  Columns: 4
+  URL: http://127.0.0.1:8001/manifest
+  Required: voyage_id, container_no, ukuran_ft
+
+Source: terminal
+Business: Arunika Terminal
+Owner: Tim Operasi Terminal
+Schedule: harian 05.00 WIB (CSV diletakkan di folder sumber)
+Freshness SLA: 36 hours
+
+  Dataset: events
+  Target: bronze.terminal_events
+  Connector: csv
+  Columns: 6
+  Path: terminal/terminal_events.csv
+  Required: event_id, container_no, event_type, event_ts, terminal, ukuran_ft
+
+  Dataset: berth
+  Target: bronze.terminal_berth
+  Connector: csv
+  Columns: 7
+  Path: terminal/terminal_berth.csv
+  Required: voyage_id, terminal, sandar_ts, tolak_ts
+
+===== SUMMARY =====
+Total sources: 3
+Total datasets: 7
+ALL DATA CONTRACTS VALIDATED

@@ -1,0 +1,10 @@
+===== WF1 FINAL EXPORT =====
+Workflow: WF1 - MaritimeIQ Daily Data Pipeline
+File: wf1_daily_data_pipeline.json
+JSON Body: ={{ JSON.stringify({
+    scenario: $json.body?.scenario ?? 'normal'
+}) }}
+
+[PASS] Workflow JSON valid
+[PASS] Dynamic scenario expression verified
+[PASS] Normal default scenario configured

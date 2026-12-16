@@ -1,0 +1,18 @@
+===== LATEST PIPELINE HISTORY =====
+{
+    "status": "failed",
+    "run_id": "eec46fc0-6cad-4c6e-adeb-37e62b3d1b97",
+    "scenario": "telat",
+    "data_per": "2026-12-14 07:03:00",
+    "error": "Silver quality tests failed: exit code 1",
+    "serving_available": true,
+    "publication": "blocked",
+    "duration_seconds": 10.94,
+    "finished_at": "2026-12-16T04:11:59.509212+00:00"
+}
+
+===== DBT QUALITY FAILURE DETAILS =====
+[0m11:11:54.864547 [info ] [MainThread]: Done. PASS=14 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=14
+[0m11:11:58.048388 [error] [Thread-1 (]: 8 of 23 FAIL 1 freshness_terminal .............................................. [[31mFAIL 1[0m in 0.01s]
+[0m11:11:58.186270 [error] [MainThread]:   Got 1 result, configured to fail if != 0
+[0m11:11:58.186713 [info ] [MainThread]: Done. PASS=22 WARN=0 ERROR=1 SKIP=0 NO-OP=0 REUSED=0 TOTAL=23

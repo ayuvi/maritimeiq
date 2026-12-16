@@ -1,0 +1,26 @@
+name: ide14
+version: "1.0.0"
+config-version: 2
+profile: ide14
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+seed-paths: ["seeds"]
+
+# waktu acuan data (snapshot). Pipeline mengisinya dari sources/_meta.json; di produksi pakai waktu sekarang.
+vars:
+  data_per: "2026-01-01 00:00:00"
+
+models:
+  ide14:
+    silver:
+      +schema: silver
+      +materialized: table
+    gold:
+      +schema: gold
+      +materialized: table
+
+seeds:
+  ide14:
+    +schema: ref

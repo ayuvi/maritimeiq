@@ -1,0 +1,23 @@
+===== SERVING SCHEMAS =====
+       schema_name
+              gold
+information_schema
+              main
+              main
+              main
+               ops
+        pg_catalog
+
+===== GOLD TABLES =====
+[PASS] gold.perjalanan_kontainer: 255 rows
+[PASS] gold.risiko_demurrage: 81 rows
+[PASS] gold.ketepatan_voyage: 11 rows
+[PASS] gold.kinerja_terminal_harian: 22 rows
+[PASS] gold.pengiriman_darat_harian: 81 rows
+[PASS] No Bronze or Silver tables
+
+===== PUBLICATION METADATA =====
+                              run_id            data_per                     published_at
+6816b56d-d42d-428c-9e7c-37e2681e96c3 2026-12-14 07:03:00 2026-12-14 10:47:16.818316+07:00
+
+ALL SERVING VALIDATIONS PASSED

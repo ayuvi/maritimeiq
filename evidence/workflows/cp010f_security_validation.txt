@@ -1,0 +1,6 @@
+[PASS] Serving database available
+[PASS] Latest pipeline successful
+[PASS] Trusted snapshot retained
+Publication: b1753fa0-6b61-4b11-83c8-d6b2d5a9a835
+Snapshot: 2026-12-14 07:03:00
+ALL SERVING AVAILABILITY CHECKS PASSED

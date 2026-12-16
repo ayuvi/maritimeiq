@@ -1,0 +1,23 @@
+MaritimeIQ - CP-004 Validation
+Mon Dec 14 07:01:27 WIB 2026
+
+Python 3.12.16
+
+No broken requirements found.
+
+Core:
+  - installed: 1.12.8
+  - latest:    1.12.8 - Up to date!
+
+Plugins:
+  - duckdb: 1.11.1 - Up to date!
+
+
+[0m00:01:28  dbt v2 is available, and is the default for new installations. This is dbt Core v1.
+          New project - install v2: https://docs.getdbt.com/docs/local/install-dbt?utm_source=dbt-cli
+          Existing v1 project - upgrade guide: https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2?utm_source=dbt-cli
+
+Streamlit, version 1.68.0
+pytest 9.2.0
+
+DuckDB: 2.0.1

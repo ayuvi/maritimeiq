@@ -1,0 +1,40 @@
+[0m02:50:20  Running with dbt=1.12.8
+[0m02:50:20  Registered adapter: duckdb=1.11.1
+[0m02:50:20  Found 19 models, 2 seeds, 34 data tests, 7 sources, 519 macros
+[0m02:50:20  
+[0m02:50:20  Concurrency: 1 threads (target='dev')
+[0m02:50:20  
+[0m02:50:20  1 of 14 START sql view model silver.gudang_diperiksa ........................... [RUN]
+[0m02:50:20  1 of 14 OK created sql view model silver.gudang_diperiksa ...................... [[32mOK[0m in 0.03s]
+[0m02:50:20  2 of 14 START sql table model silver.kapasitas_gudang .......................... [RUN]
+[0m02:50:20  2 of 14 OK created sql table model silver.kapasitas_gudang ..................... [[32mOK[0m in 0.03s]
+[0m02:50:20  3 of 14 START sql view model silver.manifest_diperiksa ......................... [RUN]
+[0m02:50:20  3 of 14 OK created sql view model silver.manifest_diperiksa .................... [[32mOK[0m in 0.01s]
+[0m02:50:20  4 of 14 START sql view model silver.terminal_berth_diperiksa ................... [RUN]
+[0m02:50:20  4 of 14 OK created sql view model silver.terminal_berth_diperiksa .............. [[32mOK[0m in 0.01s]
+[0m02:50:20  5 of 14 START sql view model silver.terminal_events_diperiksa .................. [RUN]
+[0m02:50:20  5 of 14 OK created sql view model silver.terminal_events_diperiksa ............. [[32mOK[0m in 0.01s]
+[0m02:50:20  6 of 14 START sql view model silver.trucking_diperiksa ......................... [RUN]
+[0m02:50:20  6 of 14 OK created sql view model silver.trucking_diperiksa .................... [[32mOK[0m in 0.01s]
+[0m02:50:20  7 of 14 START sql view model silver.voyage_diperiksa ........................... [RUN]
+[0m02:50:20  7 of 14 OK created sql view model silver.voyage_diperiksa ...................... [[32mOK[0m in 0.01s]
+[0m02:50:20  8 of 14 START sql table model silver.gudang .................................... [RUN]
+[0m02:50:20  8 of 14 OK created sql table model silver.gudang ............................... [[32mOK[0m in 0.02s]
+[0m02:50:20  9 of 14 START sql table model silver.manifest .................................. [RUN]
+[0m02:50:20  9 of 14 OK created sql table model silver.manifest ............................. [[32mOK[0m in 0.02s]
+[0m02:50:20  10 of 14 START sql table model silver.terminal_berth ........................... [RUN]
+[0m02:50:20  10 of 14 OK created sql table model silver.terminal_berth ...................... [[32mOK[0m in 0.01s]
+[0m02:50:20  11 of 14 START sql table model silver.terminal_events .......................... [RUN]
+[0m02:50:20  11 of 14 OK created sql table model silver.terminal_events ..................... [[32mOK[0m in 0.01s]
+[0m02:50:20  12 of 14 START sql table model silver.trucking ................................. [RUN]
+[0m02:50:20  12 of 14 OK created sql table model silver.trucking ............................ [[32mOK[0m in 0.01s]
+[0m02:50:20  13 of 14 START sql table model silver.karantina ................................ [RUN]
+[0m02:50:20  13 of 14 OK created sql table model silver.karantina ........................... [[32mOK[0m in 0.02s]
+[0m02:50:20  14 of 14 START sql table model silver.voyage ................................... [RUN]
+[0m02:50:20  14 of 14 OK created sql table model silver.voyage .............................. [[32mOK[0m in 0.01s]
+[0m02:50:20  
+[0m02:50:20  Finished running 8 table models, 6 view models in 0 hours 0 minutes and 0.39 seconds (0.39s).
+[0m02:50:21  
+[0m02:50:21  [32mCompleted successfully[0m
+[0m02:50:21  
+[0m02:50:21  Done. PASS=14 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=14

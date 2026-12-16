@@ -1,0 +1,30 @@
+# Data contract: Terminal (export gaya TOS: kejadian kontainer dan panggilan kapal)
+sumber: terminal
+lini_bisnis: Arunika Terminal
+pemilik: Tim Operasi Terminal
+kontak_pemilik: ops-terminal@contoh.invalid
+deskripsi: Kejadian DISCHARGE dan GATE_OUT per kontainer, serta panggilan kapal (sandar, tolak, muat).
+jadwal_update: harian 05.00 WIB (CSV diletakkan di folder sumber)
+batas_telat_jam: 36
+dataset:
+  - nama: events
+    tabel_bronze: terminal_events
+    koneksi: {tipe: csv, path: terminal/terminal_events.csv}
+    kolom:
+      - {nama: event_id, tipe: string, wajib: true}
+      - {nama: container_no, tipe: string, wajib: true}
+      - {nama: event_type, tipe: string, wajib: true}
+      - {nama: event_ts, tipe: timestamp, wajib: true}
+      - {nama: terminal, tipe: string, wajib: true}
+      - {nama: ukuran_ft, tipe: integer, wajib: true}
+  - nama: berth
+    tabel_bronze: terminal_berth
+    koneksi: {tipe: csv, path: terminal/terminal_berth.csv}
+    kolom:
+      - {nama: voyage_id, tipe: string, wajib: true}
+      - {nama: terminal, tipe: string, wajib: true}
+      - {nama: dermaga, tipe: string, wajib: false}
+      - {nama: sandar_ts, tipe: timestamp, wajib: true}
+      - {nama: tolak_ts, tipe: timestamp, wajib: true}
+      - {nama: box_dimuat, tipe: integer, wajib: false}
+      - {nama: teu_dimuat, tipe: integer, wajib: false}

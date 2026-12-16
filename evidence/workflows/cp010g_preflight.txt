@@ -1,0 +1,17 @@
+===== BACKEND HEALTH =====
+{'status': 'healthy', 'serving_available': True, 'data_per': '2026-12-14 07:03:00', 'latest_pipeline_status': 'success'}
+
+===== AVAILABLE API ENDPOINTS =====
+GET /
+GET /health
+GET /status
+GET /schema
+GET /glossary
+POST /agent
+POST /pipeline/run
+GET /alerts/operasional
+GET /dashboard
+
+===== MAILPIT PORT CHECK =====
+Port 1025: NOT LISTENING
+Port 8025: NOT LISTENING

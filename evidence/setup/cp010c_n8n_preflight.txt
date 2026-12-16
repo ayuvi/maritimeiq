@@ -1,0 +1,40 @@
+===== DOCKER CONTEXT =====
+colima
+
+===== COLIMA STATUS =====
+time="2026-12-14T14:42:43+07:00" level=info msg="colima is running using macOS Virtualization.Framework"
+time="2026-12-14T14:42:43+07:00" level=info msg="arch: aarch64"
+time="2026-12-14T14:42:43+07:00" level=info msg="runtime: docker"
+time="2026-12-14T14:42:43+07:00" level=info msg="mountType: virtiofs"
+time="2026-12-14T14:42:43+07:00" level=info msg="docker socket: unix:///Users/muhammad.putraa/.colima/default/docker.sock"
+time="2026-12-14T14:42:43+07:00" level=info msg="containerd socket: unix:///Users/muhammad.putraa/.colima/default/containerd.sock"
+
+===== RUNNING CONTAINERS =====
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+===== EXISTING CONTAINERS =====
+NAMES                       STATUS                      PORTS
+h8mart-ops-task-runners-1   Exited (0) 9 hours ago      
+h8mart-ops-postgrest-1      Exited (0) 9 hours ago      
+h8mart-ops-postgres-1       Exited (0) 9 hours ago      
+h8mart-ops-uptime-kuma-1    Exited (0) 9 hours ago      
+h8mart-ops-n8n-1            Exited (0) 9 hours ago      
+h8mart-ops-mock-api-1       Exited (137) 9 hours ago    
+phase3-task-runners-1       Exited (0) 13 days ago      
+phase3-n8n-1                Exited (0) 13 days ago      
+de-postgres-lab             Exited (0) 13 days ago      
+analytics-agent-ui-1        Exited (0) 13 days ago      
+analytics-agent-api-1       Exited (0) 13 days ago      
+log_grafana                 Exited (255) 8 months ago   0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+log_etl                     Exited (0) 10 months ago    
+log_generator               Exited (255) 8 months ago   
+log_postgres                Exited (255) 8 months ago   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+
+===== AVAILABLE N8N IMAGES =====
+docker.n8n.io/n8nio/n8n:2.44.7
+n8nio/runners:2.44.7
+
+===== PORT AVAILABILITY =====
+Port 5691:
+Port 8025:
+Port 1025:

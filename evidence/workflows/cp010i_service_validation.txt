@@ -1,0 +1,14 @@
+===== MARITIMEIQ SERVICE VALIDATION =====
+[PASS] Mock Shipping API: HTTP 200
+[PASS] FastAPI Backend: HTTP 200
+[PASS] Streamlit: HTTP 200
+[PASS] n8n: HTTP 200
+[PASS] Mailpit: HTTP 200
+
+===== TRUSTED PUBLICATION =====
+Publication: b1753fa0-6b61-4b11-83c8-d6b2d5a9a835
+Snapshot: 2026-12-14 07:03:00
+Pipeline status: success
+Using LKG: False
+
+ALL SERVICE VALIDATIONS PASSED

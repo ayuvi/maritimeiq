@@ -1,0 +1,9 @@
+===== MARITIMEIQ REPOSITORY SECURITY AUDIT =====
+Candidate files: 177
+
+===== AUDIT RESULTS =====
+Secret findings: 0
+Binary files requiring manual review: 0
+[PASS] No configured secret values detected
+[PASS] No prohibited sensitive filenames detected
+Secret values: [REDACTED]

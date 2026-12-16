@@ -1,0 +1,18 @@
+===== WF1 WEBHOOK CONFIGURATION =====
+Node: Pipeline Webhook
+Method: POST
+Path: maritimeiq/pipeline/run
+Authentication: headerAuth
+
+===== CURRENT PUBLICATION =====
+{
+  "serving_available": true,
+  "published_run_id": "b1753fa0-6b61-4b11-83c8-d6b2d5a9a835",
+  "data_per": "2026-12-14 07:03:00",
+  "published_at": "2026-12-15 21:03:44.963442+07:00",
+  "latest_pipeline_status": "success",
+  "using_last_known_good": false,
+  "latest_pipeline_error": null
+}
+
+ALL NORMAL PREFLIGHT CHECKS PASSED

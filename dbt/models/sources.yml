@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Data mentah apa adanya dari tiga sumber pilot. Diisi Python (app/ingestion), bukan dbt.
+    schema: bronze
+    tables:
+      - name: shipping_voyages
+      - name: shipping_manifest
+      - name: terminal_events
+      - name: terminal_berth
+      - name: logistik_trucking
+      - name: logistik_gudang
+      - name: logistik_kapasitas

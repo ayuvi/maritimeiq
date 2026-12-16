@@ -1,0 +1,11 @@
+===== MOCK SHIPPING API =====
+{"status":"healthy","scenario":"normal","source_available":true}
+===== FASTAPI BACKEND =====
+{"status":"healthy","serving_available":true,"data_per":"2026-12-14 07:03:00","latest_pipeline_status":"success"}
+===== STREAMLIT =====
+ok
+===== N8N =====
+{"status":"ok"}
+===== DOCKER CONTAINERS =====
+CONTAINER ID   IMAGE                            COMMAND                  CREATED        STATUS        PORTS                      NAMES
+7582e2911105   docker.n8n.io/n8nio/n8n:2.44.7   "tini -- /docker-ent…"   21 hours ago   Up 21 hours   127.0.0.1:5691->5678/tcp   maritimeiq-n8n-1

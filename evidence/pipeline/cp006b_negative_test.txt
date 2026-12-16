@@ -1,0 +1,7 @@
+[PASS] Rejected: REST without URL
+[PASS] Rejected: CSV without path
+[PASS] Rejected: Excel without sheet
+[PASS] Rejected: Unsupported connector
+
+Negative tests: 4/4
+ALL NEGATIVE TESTS PASSED

@@ -1,0 +1,202 @@
+{
+  "name": "WF4 - MaritimeIQ Weekly Executive Briefing",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -128,
+        -96
+      ],
+      "id": "463b5551-70aa-4e80-a0f0-d22566518d3a",
+      "name": "Manual Test"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 7
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -128,
+        96
+      ],
+      "id": "aaff546d-12e0-41be-8479-b3f0d88be264",
+      "name": "Monday Schedule 07 AM"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8002/agent",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"question\": \"Act as MaritimeIQ Executive AI Advisor for the CEO, COO, CFO and Board of Directors. Generate a weekly executive intelligence briefing based on the latest validated Gold data snapshot. Include: 1. Executive summary. 2. Financial exposure including demurrage, detention, total estimated cost and projected three-day exposure if available. 3. Operational performance including voyage punctuality and terminal performance. 4. Container and logistics risks. 5. Three prioritized management actions with responsible business functions. 6. Data snapshot date and limitations. Use only verified available data. Do not invent revenue, profitability, historical comparisons or actual invoices. Clearly state that the data is synthetic and the report represents the latest available snapshot, not a full weekly historical comparison. Write in professional English using plain text and bullet points, without Markdown tables. Keep the report concise and suitable for executive email distribution.\"\n}",
+        "options": {
+          "timeout": 180000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        144,
+        -16
+      ],
+      "id": "8b8eab66-ea5c-4a6c-8502-e99c1a94a85b",
+      "name": "Generate Executive Briefing"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a861a99e-647f-4490-add9-b4add73bc0f5",
+              "name": "subject",
+              "value": "MaritimeIQ - Weekly Executive Intelligence Briefing",
+              "type": "string"
+            },
+            {
+              "id": "70572b24-4b62-413a-adae-99cfa948bc60",
+              "name": "recipient",
+              "value": "executive@maritimeiq.example",
+              "type": "string"
+            },
+            {
+              "id": "5e74fa81-652f-4ac0-a191-1fcfb66ffec8",
+              "name": "body",
+              "value": "={{ [\n  'Dear Board of Directors and Executive Management,',\n  '',\n  'Please find below the latest MaritimeIQ Executive Intelligence Briefing, covering financial exposure, operational performance, and management priorities.',\n  '',\n  '================================================',\n  'MARITIMEIQ EXECUTIVE INTELLIGENCE BRIEFING',\n  '================================================',\n  '',\n  ($json.answer || '').trim(),\n  '',\n  '================================================',\n  '',\n  'DATA GOVERNANCE NOTICE',\n  'Source: MaritimeIQ validated Gold data.',\n  'This report uses synthetic maritime data for demonstration purposes.',\n  'Financial estimates do not represent actual invoices or realized losses.',\n  '',\n  'Best regards,',\n  'MaritimeIQ Executive Intelligence',\n  'Automated Decision Support System',\n  'Arunika Maritim Group - Simulation'\n].join('\\n') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        368,
+        -16
+      ],
+      "id": "2f16fe28-aacc-43d1-bff1-de195ec1612d",
+      "name": "Format Executive Email"
+    },
+    {
+      "parameters": {
+        "fromEmail": "intelligence@maritimeiq.example",
+        "toEmail": "={{ $json.recipient }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.body }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        592,
+        -16
+      ],
+      "id": "69ab5140-2227-43b6-8d55-f01efa2585de",
+      "name": "Send Executive Briefing",
+      "webhookId": "8bf0302d-b860-4926-ae6a-f8c6ba55feee"
+    },
+    {
+      "parameters": {
+        "content": "## Weekly Executive Briefing \n\nAutomated intelligence reporting for CEO, COO, CFO and Board of Directors.\n\n• Financial exposure\n\n      • Operational performance\n\n      • Management priorities\n\n      • Every Monday, 07:00 WIB",
+        "height": 240,
+        "width": 352,
+        "color": "#818849"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -432
+      ],
+      "id": "8c2f3feb-6ce2-484f-a378-053c496b3aee",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Trusted Report Delivery\n• Validated Gold data\n\n      • AI-generated executive insights\n\n      • SMTP email automation\n\n      • Mailpit sandbox delivery\n\n      • Snapshot transparency\n\n      • Synthetic data disclaimer",
+        "height": 240,
+        "width": 352,
+        "color": "#85DB87"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -96,
+        -432
+      ],
+      "id": "ef9f447a-0ec7-432f-ac65-0a0f78b2d845",
+      "name": "Sticky Note1"
+    }
+  ],
+  "connections": {
+    "Manual Test": {
+      "main": [
+        [
+          {
+            "node": "Generate Executive Briefing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Monday Schedule 07 AM": {
+      "main": [
+        [
+          {
+            "node": "Generate Executive Briefing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Executive Briefing": {
+      "main": [
+        [
+          {
+            "node": "Format Executive Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Executive Email": {
+      "main": [
+        [
+          {
+            "node": "Send Executive Briefing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Jakarta",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "active": false
+}

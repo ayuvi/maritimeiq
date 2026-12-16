@@ -1,0 +1,34 @@
+===== AVAILABLE SCHEMAS =====
+schema_name
+     bronze
+        ops
+
+===== BRONZE TABLES =====
+bronze.logistik_gudang: 183 rows
+bronze.logistik_kapasitas: 3 rows
+bronze.logistik_trucking: 193 rows
+bronze.shipping_manifest: 258 rows
+bronze.shipping_voyages: 13 rows
+bronze.terminal_berth: 12 rows
+bronze.terminal_events: 429 rows
+
+Total tables: 7
+Total Bronze rows: 1091
+
+===== SAMPLE MANIFEST DATA =====
+voyage_id container_no ukuran_ft     bl_no  _source                              _run_id                     _ingested_at  _source_row_number
+    AR001  ARMU0001056        20 BL0018368 shipping 2b572e71-dd37-4d09-b7c8-cf95cc3d0583 2026-12-14 08:44:52.457118+07:00                   1
+    AR001  ABCU0001100        40 BL0017499 shipping 2b572e71-dd37-4d09-b7c8-cf95cc3d0583 2026-12-14 08:44:52.457118+07:00                   2
+    AR001  ARMU0001170        20 BL0015317 shipping 2b572e71-dd37-4d09-b7c8-cf95cc3d0583 2026-12-14 08:44:52.457118+07:00                   3
+
+===== INGESTION AUDIT LOG =====
+source_name         table_name  row_count            snapshot
+   logistik    logistik_gudang        183 2026-12-14 07:03:00
+   logistik logistik_kapasitas          3 2026-12-14 07:03:00
+   logistik  logistik_trucking        193 2026-12-14 07:03:00
+   shipping  shipping_manifest        258 2026-12-14 07:03:00
+   shipping   shipping_voyages         13 2026-12-14 07:03:00
+   terminal     terminal_berth         12 2026-12-14 07:03:00
+   terminal    terminal_events        429 2026-12-14 07:03:00
+
+ALL BRONZE VALIDATIONS PASSED

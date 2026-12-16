@@ -1,0 +1,9 @@
+{
+    "serving_available": true,
+    "published_run_id": "66e45055-4088-4d57-a956-5d907165f960",
+    "data_per": "2026-12-14 07:03:00",
+    "published_at": "2026-12-15 14:08:55.529922+07:00",
+    "latest_pipeline_status": "success",
+    "using_last_known_good": false,
+    "latest_pipeline_error": null
+}

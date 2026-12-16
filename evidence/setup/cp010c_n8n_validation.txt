@@ -1,0 +1,13 @@
+===== MARITIMEIQ CONTAINERS =====
+NAME               IMAGE                            COMMAND                  SERVICE   CREATED          STATUS          PORTS
+maritimeiq-n8n-1   docker.n8n.io/n8nio/n8n:2.44.7   "tini -- /docker-ent…"   n8n       23 seconds ago   Up 22 seconds   127.0.0.1:5691->5678/tcp
+
+===== MARITIMEIQ VOLUMES =====
+DRIVER    VOLUME NAME
+local     maritimeiq_n8n_data
+
+===== N8N VERSION =====
+2.44.7
+
+===== N8N HEALTH =====
+{"status":"ok"}

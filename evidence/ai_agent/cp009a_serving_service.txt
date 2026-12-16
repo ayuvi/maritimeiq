@@ -1,0 +1,80 @@
+===== TRUSTED DATA STATUS =====
+{
+  "serving_available": true,
+  "published_run_id": "d053ee77-9c64-4fd2-ab85-3ab82894c5b3",
+  "data_per": "2026-12-14 07:03:00",
+  "published_at": "2026-12-14 11:11:39.717685+07:00",
+  "latest_pipeline_status": "success",
+  "using_last_known_good": false,
+  "latest_pipeline_error": null
+}
+
+===== GOLD DATA SCHEMA =====
+
+gold.ketepatan_voyage
+  voyage_id: VARCHAR
+  kapal: VARCHAR
+  rute: VARCHAR
+  pol: VARCHAR
+  pod: VARCHAR
+  eta: TIMESTAMP
+  ata: TIMESTAMP
+  selisih_jam: DOUBLE
+  status: VARCHAR
+  minggu_ata: DATE
+
+gold.kinerja_terminal_harian
+  terminal: VARCHAR
+  tanggal: DATE
+  box_dibongkar: BIGINT
+  teu_dibongkar: HUGEINT
+  box_dimuat: HUGEINT
+  teu_dimuat: HUGEINT
+  jumlah_sandar: BIGINT
+  rata_waktu_sandar_jam: DOUBLE
+
+gold.pengiriman_darat_harian
+  tanggal: DATE
+  gudang: VARCHAR
+  jumlah_trip: BIGINT
+  trip_terlambat: BIGINT
+  rata_keterlambatan_menit: DOUBLE
+  box_di_gudang: BIGINT
+  kapasitas_box: INTEGER
+  utilisasi_persen: DOUBLE
+
+gold.perjalanan_kontainer
+  container_no: VARCHAR
+  ukuran_ft: INTEGER
+  voyage_id: VARCHAR
+  kapal: VARCHAR
+  pol: VARCHAR
+  pod: VARCHAR
+  eta: TIMESTAMP
+  ata: TIMESTAMP
+  discharge_ts: TIMESTAMP
+  gate_out_ts: TIMESTAMP
+  gudang: VARCHAR
+  tiba_gudang_ts: TIMESTAMP
+  kosong_kembali_ts: TIMESTAMP
+  dwelling_time_hari: DOUBLE
+  dwelling_berjalan: BOOLEAN
+  status_terakhir: VARCHAR
+
+gold.risiko_demurrage
+  risiko_id: VARCHAR
+  container_no: VARCHAR
+  ukuran_ft: INTEGER
+  terminal: VARCHAR
+  jenis_risiko: VARCHAR
+  discharge_ts: TIMESTAMP
+  gate_out_ts: TIMESTAMP
+  free_time_berakhir: DATE
+  hari_tersisa: BIGINT
+  status: VARCHAR
+  hari_kena_biaya: BIGINT
+  estimasi_biaya_rp: BIGINT
+  estimasi_biaya_3_hari_rp: BIGINT
+
+Total Gold tables: 5
+ALL SERVING SERVICE TESTS PASSED

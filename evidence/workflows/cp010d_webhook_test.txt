@@ -1,0 +1,14 @@
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    55  100    34  100    21    509    314 --:--:-- --:--:-- --:--:--   833
+HTTP/1.1 200 OK
+Content-Security-Policy: sandbox allow-downloads allow-forms allow-modals allow-orientation-lock allow-pointer-lock allow-popups allow-popups-to-escape-sandbox allow-presentation allow-scripts allow-top-navigation-by-user-activation allow-top-navigation-to-custom-protocols
+Content-Type: application/json; charset=utf-8
+Content-Length: 34
+ETag: W/"22-6OS7cK0FzqnV2NeDHdOSGS1bVUs"
+Vary: Accept-Encoding
+Date: Tue, 15 Dec 2026 07:05:35 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"message":"Workflow was started"}

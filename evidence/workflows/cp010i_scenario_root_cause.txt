@@ -1,0 +1,147 @@
+===== BRONZE SCENARIO VALIDATION =====
+50-    source: str,
+51-    run_id: str,
+52-    ingested_at: datetime
+53-) -> pd.DataFrame:
+54:    """Preserve raw rows and attach ingestion metadata."""
+55-
+56-    validate_schema(df, dataset)
+57-
+58-    columns = [
+--
+73-    return raw
+74-
+75-
+76-def run_ingestion(
+77:    scenario: str = "normal"
+78-) -> dict:
+79-
+80:    if scenario not in ALLOWED_SCENARIOS:
+81:        raise ValueError(f"Invalid scenario: {scenario}")
+82-
+83-    source_root = (
+84:        PROJECT_ROOT / "data" / "source" / scenario
+85-    )
+86-
+87-    warehouse = Path(
+88-        os.getenv(
+--
+99-        exist_ok=True
+100-    )
+101-
+102-    with (source_root / "_meta.json").open() as file:
+103:        metadata = json.load(file)
+104-
+105-    shipping_url = os.environ["SHIPPING_API_URL"]
+106-
+107-    response = httpx.get(
+108:        shipping_url.rstrip("/") + "/metadata",
+109-        timeout=10
+110-    )
+111-    response.raise_for_status()
+112-
+113-    api_meta = response.json()
+114-
+115:    for key in ("skenario", "data_per", "seed"):
+116:        if api_meta[key] != metadata[key]:
+117-            raise ValueError(
+118-                f"Source snapshot mismatch: {key}"
+119-            )
+120-
+--
+126-    prepared = []
+127-
+128-    print("===== MARITIMEIQ BRONZE INGESTION =====")
+129-    print("Run ID:", run_id)
+130:    print("Scenario:", scenario)
+131:    print("Snapshot:", metadata["data_per"])
+132-    print("Warehouse:", warehouse)
+133-    print()
+134-
+135-    for source in contracts:
+--
+175-
+176-            conn.execute("""
+177-                CREATE TABLE IF NOT EXISTS ops.ingestion_log (
+178-                    run_id VARCHAR,
+179:                    scenario VARCHAR,
+180-                    source_name VARCHAR,
+181-                    table_name VARCHAR,
+182-                    row_count BIGINT,
+183-                    ingested_at TIMESTAMPTZ,
+--
+211-                    INSERT INTO ops.ingestion_log
+212-                    VALUES (?, ?, ?, ?, ?, ?, ?)
+213-                """, [
+214-                    run_id,
+215:                    scenario,
+216-                    source,
+217-                    table,
+218-                    count,
+219-                    ingested_at,
+220:                    metadata["data_per"]
+221-                ])
+222-
+223-                results.append({
+224-                    "source": source,
+--
+239-
+240-    summary = {
+241-        "status": "success",
+242-        "run_id": run_id,
+243:        "scenario": scenario,
+244:        "data_per": metadata["data_per"],
+245-        "datasets": len(results),
+246-        "total_rows": sum(
+247-            item["rows"] for item in results
+248-        ),
+--
+258-
+259-    parser = argparse.ArgumentParser()
+260-
+261-    parser.add_argument(
+262:        "--scenario",
+263-        choices=["normal", "telat", "rusak"],
+264-        default="normal"
+265-    )
+266-
+267-    args = parser.parse_args()
+268-
+269:    result = run_ingestion(args.scenario)
+270-
+271-    print()
+272-    print("===== INGESTION SUMMARY =====")
+273-    print(json.dumps(result, indent=2))
+
+===== MOCK API SOURCE FILES =====
+app/__init__.py
+app/agents/__init__.py
+app/agents/maritime_agent.py
+app/agents/tools.py
+app/api/__init__.py
+app/api/main.py
+app/ingestion/__init__.py
+app/ingestion/bronze.py
+app/ingestion/connectors.py
+app/ingestion/contracts.py
+app/mock_sources/__init__.py
+app/mock_sources/shipping_api.py
+app/pipeline/__init__.py
+app/pipeline/publisher.py
+app/pipeline/runner.py
+app/security/__init__.py
+app/security/sql_guard.py
+app/services/__init__.py
+app/services/alerts.py
+app/services/dashboard.py
+app/services/glossary.py
+app/services/query.py
+app/services/serving.py
+scripts/gen_data.py
+scripts/profile_data.py
+scripts/test_quality_gate.py
+scripts/test_sql_guard.py
+
+===== MOCK API SCENARIO CONFIGURATION =====
+app/pipeline/runner.py:144:            env["MARITIMEIQ_SCENARIO"] = scenario
+app/mock_sources/shipping_api.py:12:SCENARIO = os.getenv("MARITIMEIQ_SCENARIO", "normal")

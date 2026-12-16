@@ -1,0 +1,24 @@
+===== PIPELINE HISTORY =====
+Run 1: normal | success | 15.8s
+Run 2: telat | failed | 10.16s
+Run 3: rusak | failed | 10.12s
+Run 4: normal | success | 15.64s
+
+===== SERVING DATABASE VALIDATION =====
+Published run ID: d053ee77-9c64-4fd2-ab85-3ab82894c5b3
+Data snapshot: 2026-12-14 07:03:00
+Published at: 2026-12-14 11:11:39.717685+07:00
+[PASS] gold.perjalanan_kontainer: 255 rows
+[PASS] gold.risiko_demurrage: 81 rows
+[PASS] gold.ketepatan_voyage: 11 rows
+[PASS] gold.kinerja_terminal_harian: 22 rows
+[PASS] gold.pengiriman_darat_harian: 81 rows
+
+===== RECOVERY FINGERPRINT =====
+ee555ab750ff5c24c46cfa6b41a55c119bf6cc1ac861077eaf956e5eee3cbed7
+
+[PASS] Both invalid scenarios blocked
+[PASS] Normal pipeline recovered
+[PASS] New publication run ID verified
+[PASS] Gold row counts restored
+ALL RECOVERY VALIDATIONS PASSED

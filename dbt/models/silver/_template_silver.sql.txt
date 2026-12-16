@@ -1,0 +1,9 @@
+{#- TEMPLATE Silver untuk sumber baru. Salin ke dbt/models/silver/<nama_sumber>.sql (hapus ".txt" dan komentar ini), ganti ISI_...
+    Pola: rapikan tipe -> dedupe -> tolak baris bermasalah. Tambahkan test di schema.yml (unique, not_null, relationships). -#}
+with n as (
+    select upper(replace(trim(ISI_KOLOM_KUNCI), ' ', '')) as ISI_KOLOM_KUNCI,
+           ISI_KOLOM_LAIN, _ingested_at,
+           row_number() over (partition by upper(replace(trim(ISI_KOLOM_KUNCI), ' ', '')) order by _ingested_at) as rn
+    from {{ source('bronze', 'ISI_NAMA_TABEL_BRONZE') }}
+)
+select * exclude (rn) from n where rn = 1 and ISI_KOLOM_KUNCI is not null

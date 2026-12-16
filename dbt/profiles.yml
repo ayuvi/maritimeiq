@@ -1,0 +1,7 @@
+ide14:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('WAREHOUSE_PATH', '/app/state/warehouse.duckdb') }}"
+      threads: 1

@@ -1,0 +1,27 @@
+===== PIPELINE API TEST =====
+HTTP status: 200
+{
+  "status": "success",
+  "run_id": "9590cb43-7a6d-4449-9e78-c72c5ffd0956",
+  "scenario": "normal",
+  "data_per": "2026-12-14 07:03:00",
+  "quality_tests": "34/34",
+  "publication": {
+    "status": "published",
+    "run_id": "9590cb43-7a6d-4449-9e78-c72c5ffd0956",
+    "data_per": "2026-12-14 07:03:00",
+    "tables": {
+      "perjalanan_kontainer": 255,
+      "risiko_demurrage": 81,
+      "ketepatan_voyage": 11,
+      "kinerja_terminal_harian": 22,
+      "pengiriman_darat_harian": 81
+    }
+  },
+  "duration_seconds": 16.22,
+  "finished_at": "2026-12-14T07:18:55.715832+00:00"
+}
+[PASS] New publication run ID verified
+[PASS] Snapshot consistency verified
+[PASS] Invalid scenario rejected
+ALL PIPELINE API TESTS PASSED

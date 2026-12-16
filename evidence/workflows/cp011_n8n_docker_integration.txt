@@ -1,0 +1,29 @@
+===== DOCKER BACKEND STATUS =====
+{
+    "serving_available": true,
+    "published_run_id": "d2053c41-68b6-41df-95f6-4b7296e6e6dd",
+    "data_per": "2026-12-14 07:03:00",
+    "published_at": "2026-12-16 15:09:07.900344+07:00",
+    "latest_pipeline_status": "success",
+    "using_last_known_good": false,
+    "latest_pipeline_error": null
+}
+
+===== DEVELOPMENT BACKEND STATUS =====
+{
+    "serving_available": true,
+    "published_run_id": "4731c5c1-550e-40d6-85f4-6ce0fc398cd4",
+    "data_per": "2026-12-14 07:03:00",
+    "published_at": "2026-12-16 14:22:45.945569+07:00",
+    "latest_pipeline_status": "success",
+    "using_last_known_good": false,
+    "latest_pipeline_error": null
+}
+
+===== RUNNING CONTAINERS =====
+NAMES                               STATUS                    PORTS
+maritimeiq-docker-dashboard-1       Up 14 minutes             8001-8002/tcp, 127.0.0.1:8503->8502/tcp
+maritimeiq-docker-api-1             Up 15 minutes             8001/tcp, 8502/tcp, 127.0.0.1:8003->8002/tcp
+maritimeiq-docker-mock-shipping-1   Up 16 minutes (healthy)   8001-8002/tcp, 8502/tcp
+maritimeiq-mailpit                  Up 16 hours (healthy)     127.0.0.1:1025->1025/tcp, 127.0.0.1:8025->8025/tcp, 1110/tcp
+maritimeiq-n8n-1                    Up 46 hours               127.0.0.1:5691->5678/tcp

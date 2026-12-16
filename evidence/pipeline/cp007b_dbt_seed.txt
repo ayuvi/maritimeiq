@@ -1,0 +1,16 @@
+[0m02:49:01  Running with dbt=1.12.8
+[0m02:49:02  Registered adapter: duckdb=1.11.1
+[0m02:49:02  Found 19 models, 2 seeds, 34 data tests, 7 sources, 519 macros
+[0m02:49:02  
+[0m02:49:02  Concurrency: 1 threads (target='dev')
+[0m02:49:02  
+[0m02:49:02  1 of 2 START seed file ref.pelabuhan ........................................... [RUN]
+[0m02:49:02  1 of 2 OK loaded seed file ref.pelabuhan ....................................... [[32mINSERT 4[0m in 0.04s]
+[0m02:49:02  2 of 2 START seed file ref.tarif_free_time ..................................... [RUN]
+[0m02:49:02  2 of 2 OK loaded seed file ref.tarif_free_time ................................. [[32mINSERT 2[0m in 0.01s]
+[0m02:49:02  
+[0m02:49:02  Finished running 2 seeds in 0 hours 0 minutes and 0.20 seconds (0.20s).
+[0m02:49:02  
+[0m02:49:02  [32mCompleted successfully[0m
+[0m02:49:02  
+[0m02:49:02  Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2

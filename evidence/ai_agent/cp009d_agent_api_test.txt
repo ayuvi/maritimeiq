@@ -1,0 +1,34 @@
+===== AGENT API TEST =====
+HTTP status: 200
+{
+  "request_id": "a64227dc-c10f-4c03-ae4a-e8f32fe4e102",
+  "question": "Di mana posisi terakhir kontainer ABCU1234560? Jelaskan perjalanan kontainer berdasarkan data yang tersedia.",
+  "answer": "**Status terakhir ABCU1234560: kosong sudah dikembalikan**, tercatat pada **26 November 2026 pukul 19:33:58**. Lokasi/depo pengembalian tidak tersedia, sehingga posisi fisik persisnya tidak dapat dipastikan.\n\nPerjalanan kontainer **40 kaki** ini:\n- Diangkut **KM Arunika Satu**, voyage **AR001**, rute **IDJKT → IDSUB**.\n- **17 November, 04:15:00:** kapal tiba di pelabuhan tujuan.\n- **17 November, 15:48:00:** kontainer dibongkar.\n- **23 November, 22:48:16:** keluar gerbang terminal. Dwelling time tercatat **6,29 hari**.\n- **24 November, 02:38:16:** tiba di **GDG-TAMBAKLOROK**.\n- **26 November, 19:33:58:** kontainer kosong dikembalikan.\n\n**Snapshot data: 14 Desember 2026 pukul 07:03:00**, bukan pelacakan posisi real-time.",
+  "model": "gpt-6.1-sol",
+  "tools_called": [
+    "get_status",
+    "get_schema",
+    "get_glossary",
+    "query_gold"
+  ],
+  "sql_trace": [
+    {
+      "sql": "SELECT * FROM gold.perjalanan_kontainer WHERE container_no = 'ABCU1234560' ORDER BY COALESCE(kosong_kembali_ts, tiba_gudang_ts, gate_out_ts, discharge_ts, ata, eta) DESC",
+      "status": "success",
+      "executed_sql": "SELECT * FROM (SELECT * FROM gold.perjalanan_kontainer WHERE container_no = 'ABCU1234560' ORDER BY COALESCE(kosong_kembali_ts, tiba_gudang_ts, gate_out_ts, discharge_ts, ata, eta) DESC) AS guarded_result LIMIT 200",
+      "row_count": 1
+    }
+  ],
+  "data_status": {
+    "serving_available": true,
+    "published_run_id": "d053ee77-9c64-4fd2-ab85-3ab82894c5b3",
+    "data_per": "2026-12-14 07:03:00",
+    "published_at": "2026-12-14 11:11:39.717685+07:00",
+    "latest_pipeline_status": "success",
+    "using_last_known_good": false,
+    "latest_pipeline_error": null
+  },
+  "duration_seconds": 16.69
+}
+
+ALL AGENT API TESTS PASSED

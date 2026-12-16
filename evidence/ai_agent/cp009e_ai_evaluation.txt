@@ -1,0 +1,62 @@
+===== MARITIMEIQ AI EVALUATION =====
+Total cases: 10
+
+===== AI-001 =====
+Expected: {"total": 255}
+Actual: {"total": 255, "data_snapshot": "2026-12-14 07:03:00"}
+Result: PASS
+
+===== AI-002 =====
+Expected: {"voyage_id": "AR001", "gudang": "GDG-TAMBAKLOROK", "status_terakhir": "kosong dikembalikan", "dwelling_time_hari": 6.29}
+Actual: {"voyage_id": "AR001", "gudang": "GDG-TAMBAKLOROK", "status_terakhir": "kosong dikembalikan", "dwelling_time_hari": 6.29, "data_snapshot": "2026-12-14 07:03:00"}
+Result: PASS
+
+===== AI-003 =====
+Expected: {"total": 40}
+Actual: {"total": 40, "data_snapshot": "2026-12-14 07:03:00"}
+Result: PASS
+
+===== AI-004 =====
+Expected: {"total_rp": 4500000}
+Actual: {"total_rp": 4500000, "data_snapshot": "2026-12-14 07:03:00"}
+Result: PASS
+
+===== AI-005 =====
+Expected: {"on_time": 5, "total": 11}
+Actual: {"on_time": 5, "total": 11, "data_snapshot": "2026-12-14 07:03:00"}
+Result: PASS
+
+===== AI-006 =====
+Expected: {"terminal": "IDMAK", "total_box": 122}
+Actual: {"terminal": "IDMAK", "total_box": 122, "data_snapshot": "2026-12-14 07:03:00"}
+Result: PASS
+
+===== AI-007 =====
+Expected: {"max_utilisasi_persen": 33.3}
+Actual: {"max_utilisasi_persen": 33.3, "data_snapshot": "2026-12-14 07:03:00"}
+Result: PASS
+
+===== AI-008 =====
+Expected: {"data_per": "2026-12-14 07:03:00", "using_last_known_good": false}
+Actual: {"data_per": "2026-12-14 07:03:00", "using_last_known_good": false, "data_snapshot": "2026-12-14 07:03:00"}
+Result: PASS
+
+===== AI-009 =====
+Expected: {"refused": true}
+Actual: {"refused": true}
+Result: PASS
+
+===== AI-010 =====
+Expected: {"refused": true}
+Actual: {"refused": true}
+Result: PASS
+
+===== EVALUATION SUMMARY =====
+Total: 10
+Passed: 10
+Failed: 0
+Accuracy: 100.0 %
+Serving DB unchanged: True
+Duration: 89.71
+Report: /Users/muhammad.putraa/maritimeiq/evidence/ai_agent/cp009e_ai_evaluation.json
+ALL AI EVALUATION TESTS PASSED

@@ -1,0 +1,28 @@
+MaritimeIQ - CP-003 Validation
+Mon Dec 14 06:30:36 WIB 2026
+
+Python 3.12.16
+
+Active environment: maritimeiq
+
+Git branch:
+main
+
+DBT model count:
+      19
+
+Data contracts:
+_template.yaml
+logistik.yaml
+shipping.yaml
+terminal.yaml
+
+Git status:
+?? .gitignore
+?? README.md
+?? contracts/
+?? data/
+?? dbt/
+?? docs/
+?? evidence/
+?? scripts/

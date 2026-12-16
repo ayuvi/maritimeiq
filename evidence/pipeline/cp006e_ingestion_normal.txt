@@ -1,0 +1,67 @@
+===== MARITIMEIQ BRONZE INGESTION =====
+Run ID: 2b572e71-dd37-4d09-b7c8-cf95cc3d0583
+Scenario: normal
+Snapshot: 2026-12-14 07:03:00
+Warehouse: /Users/muhammad.putraa/maritimeiq/data/runtime/warehouse.duckdb
+
+[EXTRACTED] logistik_trucking: 193 rows
+[EXTRACTED] logistik_gudang: 183 rows
+[EXTRACTED] logistik_kapasitas: 3 rows
+[EXTRACTED] shipping_voyages: 13 rows
+[EXTRACTED] shipping_manifest: 258 rows
+[EXTRACTED] terminal_events: 429 rows
+[EXTRACTED] terminal_berth: 12 rows
+[LOADED] bronze.logistik_trucking: 193 rows
+[LOADED] bronze.logistik_gudang: 183 rows
+[LOADED] bronze.logistik_kapasitas: 3 rows
+[LOADED] bronze.shipping_voyages: 13 rows
+[LOADED] bronze.shipping_manifest: 258 rows
+[LOADED] bronze.terminal_events: 429 rows
+[LOADED] bronze.terminal_berth: 12 rows
+
+===== INGESTION SUMMARY =====
+{
+  "status": "success",
+  "run_id": "2b572e71-dd37-4d09-b7c8-cf95cc3d0583",
+  "scenario": "normal",
+  "data_per": "2026-12-14 07:03:00",
+  "datasets": 7,
+  "total_rows": 1091,
+  "tables": [
+    {
+      "source": "logistik",
+      "table": "logistik_trucking",
+      "rows": 193
+    },
+    {
+      "source": "logistik",
+      "table": "logistik_gudang",
+      "rows": 183
+    },
+    {
+      "source": "logistik",
+      "table": "logistik_kapasitas",
+      "rows": 3
+    },
+    {
+      "source": "shipping",
+      "table": "shipping_voyages",
+      "rows": 13
+    },
+    {
+      "source": "shipping",
+      "table": "shipping_manifest",
+      "rows": 258
+    },
+    {
+      "source": "terminal",
+      "table": "terminal_events",
+      "rows": 429
+    },
+    {
+      "source": "terminal",
+      "table": "terminal_berth",
+      "rows": 12
+    }
+  ]
+}

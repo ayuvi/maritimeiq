@@ -1,0 +1,29 @@
+{
+  "request_id": "e7e66151-3149-4d97-892a-74273de778b1",
+  "question": "Berapa jumlah kontainer unik yang tersedia dalam Container 360 MaritimeIQ? Sertakan waktu snapshot datanya.",
+  "answer": "Tersedia **255 kontainer unik** dalam Container 360 MaritimeIQ.\n\n**Snapshot data:** 14 Desember 2026, pukul 07:03:00.",
+  "model": "gpt-6.1-sol",
+  "tools_called": [
+    "get_status",
+    "get_schema",
+    "query_gold"
+  ],
+  "sql_trace": [
+    {
+      "sql": "SELECT COUNT(DISTINCT container_no) AS jumlah_kontainer_unik FROM gold.perjalanan_kontainer",
+      "status": "success",
+      "executed_sql": "SELECT * FROM (SELECT COUNT(DISTINCT container_no) AS jumlah_kontainer_unik FROM gold.perjalanan_kontainer) AS guarded_result LIMIT 200",
+      "row_count": 1
+    }
+  ],
+  "data_status": {
+    "serving_available": true,
+    "published_run_id": "d053ee77-9c64-4fd2-ab85-3ab82894c5b3",
+    "data_per": "2026-12-14 07:03:00",
+    "published_at": "2026-12-14 11:11:39.717685+07:00",
+    "latest_pipeline_status": "success",
+    "using_last_known_good": false,
+    "latest_pipeline_error": null
+  },
+  "duration_seconds": 12.42
+}

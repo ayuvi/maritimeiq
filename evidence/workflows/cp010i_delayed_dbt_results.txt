@@ -1,0 +1,4 @@
+===== DBT QUALITY TEST RESULTS =====
+
+File: dbt/target/run_results.json
+Generated at: 2026-12-14T02:54:26.889677Z

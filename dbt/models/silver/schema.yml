@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: voyage
+    description: Jadwal dan realisasi voyage dari Shipping, sudah dirapikan dan didedupe.
+    columns:
+      - name: voyage_id
+        data_tests: [unique, not_null]
+      - name: ata
+        description: Waktu tiba aktual di pelabuhan tujuan (kosong bila belum tiba).
+        data_tests:
+          - data_terbaru:
+              max_umur_hari: 3
+              name: freshness_shipping
+  - name: manifest
+    description: Kontainer per voyage dari Shipping.
+    columns:
+      - name: container_no
+        data_tests: [unique, not_null, container_iso6346]
+      - name: voyage_id
+        data_tests:
+          - relationships: {to: ref('voyage'), field: voyage_id}
+  - name: terminal_events
+    description: Kejadian bongkar (DISCHARGE) dan gate out (GATE_OUT) dari TOS terminal.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]
+      - name: container_no
+        data_tests:
+          - not_null
+          - container_iso6346
+          - relationships: {to: ref('manifest'), field: container_no}
+      - name: event_type
+        data_tests:
+          - accepted_values: {values: ['DISCHARGE', 'GATE_OUT']}
+      - name: ukuran_ft
+        data_tests:
+          - accepted_values: {values: [20, 40], quote: false}
+      - name: event_ts
+        data_tests:
+          - data_terbaru:
+              max_umur_hari: 1
+              name: freshness_terminal
+  - name: terminal_berth
+    description: Panggilan kapal di terminal (sandar, tolak, muat).
+    columns:
+      - name: voyage_id
+        data_tests:
+          - relationships: {to: ref('voyage'), field: voyage_id}
+      - name: terminal
+        data_tests:
+          - accepted_values: {values: ['IDJKT', 'IDSUB', 'IDBLW', 'IDMAK']}
+  - name: trucking
+    description: Trip trucking dari terminal ke gudang/depo (sumber Logistik).
+    columns:
+      - name: trip_id
+        data_tests: [unique, not_null]
+      - name: container_no
+        data_tests:
+          - relationships: {to: ref('manifest'), field: container_no}
+      - name: aktual_antar
+        data_tests:
+          - data_terbaru:
+              max_umur_hari: 2
+              name: freshness_logistik
+  - name: gudang
+    description: Penerimaan kontainer di gudang/depo dan tanggal kosong dikembalikan.
+    columns:
+      - name: container_no
+        data_tests:
+          - unique
+          - relationships: {to: ref('manifest'), field: container_no}
+  - name: karantina
+    description: Baris yang ditolak Silver beserta alasan.

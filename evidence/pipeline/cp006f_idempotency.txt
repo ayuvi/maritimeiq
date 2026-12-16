@@ -1,0 +1,48 @@
+===== IDEMPOTENCY TEST =====
+Before rerun:
+Bronze rows: 1091
+Audit rows: 7
+Unique runs: 1
+
+===== RERUN INGESTION =====
+===== MARITIMEIQ BRONZE INGESTION =====
+Run ID: ffcc1550-7583-447c-8890-92c74c85faa6
+Scenario: normal
+Snapshot: 2026-12-14 07:03:00
+Warehouse: /Users/muhammad.putraa/maritimeiq/data/runtime/warehouse.duckdb
+
+[EXTRACTED] logistik_trucking: 193 rows
+[EXTRACTED] logistik_gudang: 183 rows
+[EXTRACTED] logistik_kapasitas: 3 rows
+[EXTRACTED] shipping_voyages: 13 rows
+[EXTRACTED] shipping_manifest: 258 rows
+[EXTRACTED] terminal_events: 429 rows
+[EXTRACTED] terminal_berth: 12 rows
+[LOADED] bronze.logistik_trucking: 193 rows
+[LOADED] bronze.logistik_gudang: 183 rows
+[LOADED] bronze.logistik_kapasitas: 3 rows
+[LOADED] bronze.shipping_voyages: 13 rows
+[LOADED] bronze.shipping_manifest: 258 rows
+[LOADED] bronze.terminal_events: 429 rows
+[LOADED] bronze.terminal_berth: 12 rows
+
+===== VALIDATION =====
+[PASS] shipping_voyages: 13 -> 13 rows; business data unchanged
+[PASS] shipping_manifest: 258 -> 258 rows; business data unchanged
+[PASS] terminal_events: 429 -> 429 rows; business data unchanged
+[PASS] terminal_berth: 12 -> 12 rows; business data unchanged
+[PASS] logistik_trucking: 193 -> 193 rows; business data unchanged
+[PASS] logistik_gudang: 183 -> 183 rows; business data unchanged
+[PASS] logistik_kapasitas: 3 -> 3 rows; business data unchanged
+[PASS] Audit history preserved
+[PASS] New run ID recorded
+
+===== FINAL SUMMARY =====
+Bronze rows before: 1091
+Bronze rows after: 1091
+Audit rows before: 7
+Audit rows after: 14
+Unique runs before: 1
+Unique runs after: 2
+
+ALL IDEMPOTENCY TESTS PASSED

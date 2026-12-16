@@ -1,0 +1,54 @@
+===== DBT EXECUTION CONFIGURATION =====
+54-    target: Path,
+55-    expected_count: int
+56-):
+57-
+58:    artifact = target / "run_results.json"
+59-
+60-    with artifact.open() as file:
+61-        results = json.load(file)["results"]
+62-
+--
+124-            lock,
+125-            fcntl.LOCK_EX | fcntl.LOCK_NB
+126-        )
+127-
+128:        with tempfile.TemporaryDirectory(
+129-            prefix="candidate-",
+130-            dir=RUNTIME
+131-        ) as directory:
+132-
+--
+145-
+146-            dbt_options = [
+147-                "--project-dir", str(ROOT / "dbt"),
+148-                "--profiles-dir", str(ROOT / "dbt"),
+149:                "--target-path", str(target),
+150-                "--vars", json.dumps({
+151-                    "data_per": data_per
+152-                }),
+153-            ]
+--
+190-                    ["--select", "path:models/silver"]
+191-                )
+192-
+193-                dbt_step(
+194:                    "Silver quality tests",
+195-                    "test",
+196-                    ["--select", "path:models/silver"]
+197-                )
+198-
+
+===== AVAILABLE DBT ARTIFACTS =====
+-rw-r--r--@ 1 muhammad.putraa  staff    36K Dec 14 09:54 dbt/target/run_results.json
+-rw-r--r--@ 1 muhammad.putraa  staff   4.5M Dec 16 11:11 dbt/logs/dbt.log
+
+===== RUNTIME FILES =====
+total 15936
+drwxr-xr-x  7 muhammad.putraa  staff   224B Dec 16 11:11 .
+drwxr-xr-x  4 muhammad.putraa  staff   128B Dec 14 06:14 ..
+-rw-r--r--  1 muhammad.putraa  staff     0B Dec 14 06:19 .gitkeep
+-rw-r--r--  1 muhammad.putraa  staff     0B Dec 14 10:47 pipeline.lock
+-rw-r--r--  1 muhammad.putraa  staff   6.7K Dec 16 11:11 pipeline_history.jsonl
+-rw-r--r--  1 muhammad.putraa  staff   1.8M Dec 16 10:44 serving.duckdb
+-rw-r--r--@ 1 muhammad.putraa  staff   6.0M Dec 14 09:53 warehouse.duckdb

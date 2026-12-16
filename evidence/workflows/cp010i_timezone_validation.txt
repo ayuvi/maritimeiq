@@ -1,0 +1,6 @@
+===== N8N TIMEZONE VALIDATION =====
+GENERIC_TIMEZONE=Asia/Jakarta
+TZ=Asia/Jakarta
+
+===== MACBOOK TIME =====
+Wed Dec 16 10:42:11 WIB 2026

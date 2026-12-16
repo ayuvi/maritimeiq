@@ -1,0 +1,60 @@
+===== FINAL RECOVERY STATUS =====
+{
+    "serving_available": true,
+    "published_run_id": "4731c5c1-550e-40d6-85f4-6ce0fc398cd4",
+    "data_per": "2026-12-14 07:03:00",
+    "published_at": "2026-12-16 14:22:45.945569+07:00",
+    "latest_pipeline_status": "success",
+    "using_last_known_good": false,
+    "latest_pipeline_error": null
+}
+
+===== LATEST PIPELINE HISTORY =====
+{
+    "status": "success",
+    "run_id": "4731c5c1-550e-40d6-85f4-6ce0fc398cd4",
+    "scenario": "normal",
+    "data_per": "2026-12-14 07:03:00",
+    "quality_tests": "34/34",
+    "publication": {
+        "status": "published",
+        "run_id": "4731c5c1-550e-40d6-85f4-6ce0fc398cd4",
+        "data_per": "2026-12-14 07:03:00",
+        "tables": {
+            "perjalanan_kontainer": 255,
+            "risiko_demurrage": 81,
+            "ketepatan_voyage": 11,
+            "kinerja_terminal_harian": 22,
+            "pengiriman_darat_harian": 81
+        }
+    },
+    "duration_seconds": 18.11,
+    "finished_at": "2026-12-16T07:22:45.953832+00:00"
+}
+
+===== RECOVERY EVIDENCE FILE =====
+
+===== RECOVERED PUBLICATION =====
+{
+  "serving_available": true,
+  "published_run_id": "4731c5c1-550e-40d6-85f4-6ce0fc398cd4",
+  "data_per": "2026-12-14 07:03:00",
+  "published_at": "2026-12-16 14:22:45.945569+07:00",
+  "latest_pipeline_status": "success",
+  "using_last_known_good": false,
+  "latest_pipeline_error": null
+}
+[PASS] New trusted publication verified
+[PASS] Last-Known-Good fallback deactivated
+[PASS] Previous pipeline error cleared
+
+===== OPERATIONAL ALERT VALIDATION =====
+Alert records: 67
+Unique containers: 67
+Estimated cost IDR: 47850000
+[PASS] Operational alerts use new publication
+[PASS] Baseline operational metrics verified
+
+Elapsed seconds: 20.19
+
+ALL PIPELINE RECOVERY VALIDATIONS PASSED

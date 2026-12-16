@@ -1,0 +1,5 @@
+===== OPENAI MODEL VALIDATION =====
+Configured model: gpt-6.1-sol
+Status: completed
+Response: MARITIMEIQ API OK
+ALL OPENAI API VALIDATIONS PASSED

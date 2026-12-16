@@ -1,0 +1,294 @@
+{
+  "name": "WF1 - MaritimeIQ Daily Data Pipeline",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -160
+      ],
+      "id": "525c57dc-c882-44c5-8078-45ce23bf22c9",
+      "name": "Manual Test"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8002/pipeline/run",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n    scenario: $json.body?.scenario ?? 'normal'\n}) }}",
+        "options": {
+          "timeout": 120000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "32182678-19c4-4aaa-9bfc-9825e2311d91",
+      "name": "Run Data Pipeline",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "fefbaa70-0f56-4cf4-bd99-23ac59b5049f",
+              "leftValue": "={{ $json.status ?? \"\" }}",
+              "rightValue": "success",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "e3334ae5-2d0a-40a0-b870-5f3d3e75897f",
+              "leftValue": "={{ $json.quality_tests ?? \"\" }}",
+              "rightValue": "34/34",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "a10fa028-a852-4d4a-98d1-4189d20ae5f5",
+              "leftValue": "={{ $json.publication?.status ?? '' }}",
+              "rightValue": "published",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "6d8dd0b9-33e0-4044-a59d-1dd80ce386ff",
+      "name": "Check Quality Gate"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 6
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "709a0eb0-6ba1-45ac-b7d2-4fe72acde936",
+      "name": "Daily Schedule 06 AM"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "maritimeiq/pipeline/run",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        176
+      ],
+      "id": "241807e5-1421-432c-ad80-fc542ab271b2",
+      "name": "Pipeline Webhook",
+      "webhookId": "0eda76b9-134e-4c65-bec6-8e7677260262"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "109096d6-d108-4b7c-a4d0-fc4201cfd8d7",
+              "name": "status",
+              "value": "failed",
+              "type": "string"
+            },
+            {
+              "id": "f67008ee-7c5a-40b6-9f53-3d45ad493546",
+              "name": "workflow",
+              "value": "WF1 - Daily Data Pipeline",
+              "type": "string"
+            },
+            {
+              "id": "3715a506-860e-428d-86b6-84c7cbe79516",
+              "name": "=message",
+              "value": "={{ $json.error?.message || 'Pipeline quality validation failed or publication could not be verified.' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        96
+      ],
+      "id": "9d06aa1f-6268-415a-a3ac-b4c1aad3cbe6",
+      "name": "Prepare Failure Notification"
+    },
+    {
+      "parameters": {
+        "chatId": "REPLACE_WITH_TELEGRAM_CHAT_ID",
+        "text": "={{\n[\n  '🚨 MARITIMEIQ - DATA PIPELINE FAILURE',\n  '',\n  'Workflow: ' + ($json.workflow || 'WF1'),\n  'Status: FAILED',\n  'Time: ' + $now.setZone('Asia/Jakarta')\n    .toFormat('yyyy-MM-dd HH:mm:ss') + ' WIB',\n  '',\n  'Issue: ' + ($json.message ||\n    'Pipeline execution could not be verified.'),\n  '',\n  'ACTION REQUIRED',\n  'Data Engineering: investigate failed execution.',\n  'Verify the latest trusted data snapshot.',\n  '',\n  'Operational alerts have been withheld.',\n  '',\n  'Source: MaritimeIQ Data Reliability Monitor.'\n].join('\\n')\n}}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        896,
+        96
+      ],
+      "id": "aa5e7dd7-81b8-4414-b848-541633821842",
+      "name": "Notify Pipeline Failure",
+      "webhookId": "12b0b955-bccd-4102-880c-ecc8b4070778"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:5678/webhook/maritimeiq/alerts/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {\n  source: \"WF1\",\n  published_run_id: $json.run_id,\n  data_per: $json.data_per\n} }}",
+        "options": {
+          "timeout": 60000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        672,
+        -96
+      ],
+      "id": "27c10c78-4600-4f0b-aa7f-4d9f954b6ae8",
+      "name": "Trigger Operational Alerts"
+    }
+  ],
+  "connections": {
+    "Manual Test": {
+      "main": [
+        [
+          {
+            "node": "Run Data Pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Data Pipeline": {
+      "main": [
+        [
+          {
+            "node": "Check Quality Gate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Check Quality Gate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily Schedule 06 AM": {
+      "main": [
+        [
+          {
+            "node": "Run Data Pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pipeline Webhook": {
+      "main": [
+        [
+          {
+            "node": "Run Data Pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Quality Gate": {
+      "main": [
+        [
+          {
+            "node": "Trigger Operational Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Failure Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Failure Notification": {
+      "main": [
+        [
+          {
+            "node": "Notify Pipeline Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Jakarta",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "active": false
+}

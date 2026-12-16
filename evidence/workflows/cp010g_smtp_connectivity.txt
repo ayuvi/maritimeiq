@@ -1,0 +1,2 @@
+220 6d385bad6e63 Mailpit ESMTP Service ready
+[PASS] n8n can reach Mailpit SMTP

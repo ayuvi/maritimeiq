@@ -1,0 +1,354 @@
+===== MARITIMEIQ PIPELINE =====
+Pipeline run ID: d053ee77-9c64-4fd2-ab85-3ab82894c5b3
+Scenario: normal
+Snapshot: 2026-12-14 07:03:00
+
+===== Bronze ingestion =====
+===== MARITIMEIQ BRONZE INGESTION =====
+Run ID: f949eac7-0737-412b-bb35-45b4f71676f8
+Scenario: normal
+Snapshot: 2026-12-14 07:03:00
+Warehouse: /Users/muhammad.putraa/maritimeiq/data/runtime/candidate-lohxvza9/warehouse.duckdb
+
+[EXTRACTED] logistik_trucking: 193 rows
+[EXTRACTED] logistik_gudang: 183 rows
+[EXTRACTED] logistik_kapasitas: 3 rows
+[EXTRACTED] shipping_voyages: 13 rows
+[EXTRACTED] shipping_manifest: 258 rows
+[EXTRACTED] terminal_events: 429 rows
+[EXTRACTED] terminal_berth: 12 rows
+[LOADED] bronze.logistik_trucking: 193 rows
+[LOADED] bronze.logistik_gudang: 183 rows
+[LOADED] bronze.logistik_kapasitas: 3 rows
+[LOADED] bronze.shipping_voyages: 13 rows
+[LOADED] bronze.shipping_manifest: 258 rows
+[LOADED] bronze.terminal_events: 429 rows
+[LOADED] bronze.terminal_berth: 12 rows
+
+===== INGESTION SUMMARY =====
+{
+  "status": "success",
+  "run_id": "f949eac7-0737-412b-bb35-45b4f71676f8",
+  "scenario": "normal",
+  "data_per": "2026-12-14 07:03:00",
+  "datasets": 7,
+  "total_rows": 1091,
+  "tables": [
+    {
+      "source": "logistik",
+      "table": "logistik_trucking",
+      "rows": 193
+    },
+    {
+      "source": "logistik",
+      "table": "logistik_gudang",
+      "rows": 183
+    },
+    {
+      "source": "logistik",
+      "table": "logistik_kapasitas",
+      "rows": 3
+    },
+    {
+      "source": "shipping",
+      "table": "shipping_voyages",
+      "rows": 13
+    },
+    {
+      "source": "shipping",
+      "table": "shipping_manifest",
+      "rows": 258
+    },
+    {
+      "source": "terminal",
+      "table": "terminal_events",
+      "rows": 429
+    },
+    {
+      "source": "terminal",
+      "table": "terminal_berth",
+      "rows": 12
+    }
+  ]
+}
+[PASS] Bronze ingestion: 0.78s
+
+===== Reference seeds =====
+<frozen runpy>:128: RuntimeWarning: 'dbt.cli.main' found in sys.modules after import of package 'dbt.cli', but prior to execution of 'dbt.cli.main'; this may result in unpredictable behaviour
+[0m04:11:25  Running with dbt=1.12.8
+[0m04:11:25  Registered adapter: duckdb=1.11.1
+[0m04:11:25  Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m04:11:26  [[33mWARNING[0m][MissingArgumentsPropertyInGenericTestDeprecation]: Deprecated
+functionality
+Found top-level arguments to test `data_terbaru` defined on 'voyage' in package
+'ide14' (models/silver/schema.yml). Arguments to generic tests should be nested
+under the `arguments` property.
+[0m04:11:26  Found 19 models, 2 seeds, 34 data tests, 7 sources, 519 macros
+[0m04:11:26  
+[0m04:11:26  Concurrency: 1 threads (target='dev')
+[0m04:11:26  
+[0m04:11:26  1 of 2 START seed file ref.pelabuhan ........................................... [RUN]
+[0m04:11:26  1 of 2 OK loaded seed file ref.pelabuhan ....................................... [[32mINSERT 4[0m in 0.03s]
+[0m04:11:26  2 of 2 START seed file ref.tarif_free_time ..................................... [RUN]
+[0m04:11:26  2 of 2 OK loaded seed file ref.tarif_free_time ................................. [[32mINSERT 2[0m in 0.01s]
+[0m04:11:26  
+[0m04:11:26  Finished running 2 seeds in 0 hours 0 minutes and 0.12 seconds (0.12s).
+[0m04:11:26  
+[0m04:11:26  [32mCompleted successfully[0m
+[0m04:11:26  
+[0m04:11:26  Done. PASS=2 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=2
+[0m04:11:26  [[33mWARNING[0m][DeprecationsSummary]: Deprecated functionality
+Summary of encountered deprecations:
+- MissingArgumentsPropertyInGenericTestDeprecation: 13 occurrences
+To see all deprecation instances instead of just the first occurrence of each,
+run command again with the `--show-all-deprecations` flag. You may also need to
+run with `--no-partial-parse` as some deprecations are only encountered during
+parsing.
+[PASS] Reference seeds: 3.54s
+
+===== Silver transformation =====
+<frozen runpy>:128: RuntimeWarning: 'dbt.cli.main' found in sys.modules after import of package 'dbt.cli', but prior to execution of 'dbt.cli.main'; this may result in unpredictable behaviour
+[0m04:11:29  Running with dbt=1.12.8
+[0m04:11:29  Registered adapter: duckdb=1.11.1
+[0m04:11:29  Found 19 models, 2 seeds, 34 data tests, 7 sources, 519 macros
+[0m04:11:29  
+[0m04:11:29  Concurrency: 1 threads (target='dev')
+[0m04:11:29  
+[0m04:11:29  1 of 14 START sql view model silver.gudang_diperiksa ........................... [RUN]
+[0m04:11:29  1 of 14 OK created sql view model silver.gudang_diperiksa ...................... [[32mOK[0m in 0.03s]
+[0m04:11:29  2 of 14 START sql table model silver.kapasitas_gudang .......................... [RUN]
+[0m04:11:29  2 of 14 OK created sql table model silver.kapasitas_gudang ..................... [[32mOK[0m in 0.03s]
+[0m04:11:29  3 of 14 START sql view model silver.manifest_diperiksa ......................... [RUN]
+[0m04:11:29  3 of 14 OK created sql view model silver.manifest_diperiksa .................... [[32mOK[0m in 0.01s]
+[0m04:11:29  4 of 14 START sql view model silver.terminal_berth_diperiksa ................... [RUN]
+[0m04:11:29  4 of 14 OK created sql view model silver.terminal_berth_diperiksa .............. [[32mOK[0m in 0.01s]
+[0m04:11:29  5 of 14 START sql view model silver.terminal_events_diperiksa .................. [RUN]
+[0m04:11:29  5 of 14 OK created sql view model silver.terminal_events_diperiksa ............. [[32mOK[0m in 0.01s]
+[0m04:11:29  6 of 14 START sql view model silver.trucking_diperiksa ......................... [RUN]
+[0m04:11:29  6 of 14 OK created sql view model silver.trucking_diperiksa .................... [[32mOK[0m in 0.01s]
+[0m04:11:29  7 of 14 START sql view model silver.voyage_diperiksa ........................... [RUN]
+[0m04:11:29  7 of 14 OK created sql view model silver.voyage_diperiksa ...................... [[32mOK[0m in 0.01s]
+[0m04:11:29  8 of 14 START sql table model silver.gudang .................................... [RUN]
+[0m04:11:29  8 of 14 OK created sql table model silver.gudang ............................... [[32mOK[0m in 0.01s]
+[0m04:11:29  9 of 14 START sql table model silver.manifest .................................. [RUN]
+[0m04:11:29  9 of 14 OK created sql table model silver.manifest ............................. [[32mOK[0m in 0.01s]
+[0m04:11:29  10 of 14 START sql table model silver.terminal_berth ........................... [RUN]
+[0m04:11:29  10 of 14 OK created sql table model silver.terminal_berth ...................... [[32mOK[0m in 0.01s]
+[0m04:11:29  11 of 14 START sql table model silver.terminal_events .......................... [RUN]
+[0m04:11:29  11 of 14 OK created sql table model silver.terminal_events ..................... [[32mOK[0m in 0.01s]
+[0m04:11:29  12 of 14 START sql table model silver.trucking ................................. [RUN]
+[0m04:11:29  12 of 14 OK created sql table model silver.trucking ............................ [[32mOK[0m in 0.01s]
+[0m04:11:29  13 of 14 START sql table model silver.karantina ................................ [RUN]
+[0m04:11:29  13 of 14 OK created sql table model silver.karantina ........................... [[32mOK[0m in 0.03s]
+[0m04:11:29  14 of 14 START sql table model silver.voyage ................................... [RUN]
+[0m04:11:29  14 of 14 OK created sql table model silver.voyage .............................. [[32mOK[0m in 0.01s]
+[0m04:11:29  
+[0m04:11:29  Finished running 8 table models, 6 view models in 0 hours 0 minutes and 0.28 seconds (0.28s).
+[0m04:11:29  
+[0m04:11:29  [32mCompleted successfully[0m
+[0m04:11:29  
+[0m04:11:29  Done. PASS=14 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=14
+[PASS] Silver transformation: 3.04s
+
+===== Silver quality tests =====
+<frozen runpy>:128: RuntimeWarning: 'dbt.cli.main' found in sys.modules after import of package 'dbt.cli', but prior to execution of 'dbt.cli.main'; this may result in unpredictable behaviour
+[0m04:11:32  Running with dbt=1.12.8
+[0m04:11:32  Registered adapter: duckdb=1.11.1
+[0m04:11:32  Found 19 models, 2 seeds, 34 data tests, 7 sources, 519 macros
+[0m04:11:32  
+[0m04:11:32  Concurrency: 1 threads (target='dev')
+[0m04:11:32  
+[0m04:11:32  1 of 23 START test accepted_values_terminal_berth_terminal__IDJKT__IDSUB__IDBLW__IDMAK  [RUN]
+[0m04:11:32  1 of 23 PASS accepted_values_terminal_berth_terminal__IDJKT__IDSUB__IDBLW__IDMAK  [[32mPASS[0m in 0.03s]
+[0m04:11:32  2 of 23 START test accepted_values_terminal_events_event_type__DISCHARGE__GATE_OUT  [RUN]
+[0m04:11:32  2 of 23 PASS accepted_values_terminal_events_event_type__DISCHARGE__GATE_OUT ... [[32mPASS[0m in 0.01s]
+[0m04:11:32  3 of 23 START test accepted_values_terminal_events_ukuran_ft__False__20__40 .... [RUN]
+[0m04:11:32  3 of 23 PASS accepted_values_terminal_events_ukuran_ft__False__20__40 .......... [[32mPASS[0m in 0.01s]
+[0m04:11:32  4 of 23 START test container_iso6346_manifest_container_no ..................... [RUN]
+[0m04:11:32  4 of 23 PASS container_iso6346_manifest_container_no ........................... [[32mPASS[0m in 0.01s]
+[0m04:11:32  5 of 23 START test container_iso6346_terminal_events_container_no .............. [RUN]
+[0m04:11:32  5 of 23 PASS container_iso6346_terminal_events_container_no .................... [[32mPASS[0m in 0.01s]
+[0m04:11:32  6 of 23 START test freshness_logistik .......................................... [RUN]
+[0m04:11:32  6 of 23 PASS freshness_logistik ................................................ [[32mPASS[0m in 0.01s]
+[0m04:11:32  7 of 23 START test freshness_shipping .......................................... [RUN]
+[0m04:11:32  7 of 23 PASS freshness_shipping ................................................ [[32mPASS[0m in 0.01s]
+[0m04:11:32  8 of 23 START test freshness_terminal .......................................... [RUN]
+[0m04:11:32  8 of 23 PASS freshness_terminal ................................................ [[32mPASS[0m in 0.01s]
+[0m04:11:32  9 of 23 START test not_null_manifest_container_no .............................. [RUN]
+[0m04:11:32  9 of 23 PASS not_null_manifest_container_no .................................... [[32mPASS[0m in 0.01s]
+[0m04:11:32  10 of 23 START test not_null_terminal_events_container_no ...................... [RUN]
+[0m04:11:32  10 of 23 PASS not_null_terminal_events_container_no ............................ [[32mPASS[0m in 0.01s]
+[0m04:11:32  11 of 23 START test not_null_terminal_events_event_id .......................... [RUN]
+[0m04:11:32  11 of 23 PASS not_null_terminal_events_event_id ................................ [[32mPASS[0m in 0.01s]
+[0m04:11:32  12 of 23 START test not_null_trucking_trip_id .................................. [RUN]
+[0m04:11:32  12 of 23 PASS not_null_trucking_trip_id ........................................ [[32mPASS[0m in 0.01s]
+[0m04:11:32  13 of 23 START test not_null_voyage_voyage_id .................................. [RUN]
+[0m04:11:32  13 of 23 PASS not_null_voyage_voyage_id ........................................ [[32mPASS[0m in 0.01s]
+[0m04:11:32  14 of 23 START test relationships_gudang_container_no__container_no__ref_manifest_  [RUN]
+[0m04:11:32  14 of 23 PASS relationships_gudang_container_no__container_no__ref_manifest_ ... [[32mPASS[0m in 0.01s]
+[0m04:11:32  15 of 23 START test relationships_manifest_voyage_id__voyage_id__ref_voyage_ ... [RUN]
+[0m04:11:32  15 of 23 PASS relationships_manifest_voyage_id__voyage_id__ref_voyage_ ......... [[32mPASS[0m in 0.01s]
+[0m04:11:32  16 of 23 START test relationships_terminal_berth_voyage_id__voyage_id__ref_voyage_  [RUN]
+[0m04:11:32  16 of 23 PASS relationships_terminal_berth_voyage_id__voyage_id__ref_voyage_ ... [[32mPASS[0m in 0.01s]
+[0m04:11:32  17 of 23 START test relationships_terminal_events_container_no__container_no__ref_manifest_  [RUN]
+[0m04:11:32  17 of 23 PASS relationships_terminal_events_container_no__container_no__ref_manifest_  [[32mPASS[0m in 0.01s]
+[0m04:11:32  18 of 23 START test relationships_trucking_container_no__container_no__ref_manifest_  [RUN]
+[0m04:11:32  18 of 23 PASS relationships_trucking_container_no__container_no__ref_manifest_ . [[32mPASS[0m in 0.01s]
+[0m04:11:32  19 of 23 START test unique_gudang_container_no ................................. [RUN]
+[0m04:11:32  19 of 23 PASS unique_gudang_container_no ....................................... [[32mPASS[0m in 0.01s]
+[0m04:11:32  20 of 23 START test unique_manifest_container_no ............................... [RUN]
+[0m04:11:32  20 of 23 PASS unique_manifest_container_no ..................................... [[32mPASS[0m in 0.01s]
+[0m04:11:32  21 of 23 START test unique_terminal_events_event_id ............................ [RUN]
+[0m04:11:32  21 of 23 PASS unique_terminal_events_event_id .................................. [[32mPASS[0m in 0.01s]
+[0m04:11:32  22 of 23 START test unique_trucking_trip_id .................................... [RUN]
+[0m04:11:32  22 of 23 PASS unique_trucking_trip_id .......................................... [[32mPASS[0m in 0.01s]
+[0m04:11:32  23 of 23 START test unique_voyage_voyage_id .................................... [RUN]
+[0m04:11:32  23 of 23 PASS unique_voyage_voyage_id .......................................... [[32mPASS[0m in 0.01s]
+[0m04:11:32  
+[0m04:11:32  Finished running 23 data tests in 0 hours 0 minutes and 0.26 seconds (0.26s).
+[0m04:11:32  
+[0m04:11:32  [32mCompleted successfully[0m
+[0m04:11:32  
+[0m04:11:32  Done. PASS=23 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=23
+[PASS] Silver quality tests: 2.72s
+[PASS] Quality gate: 23/23 tests
+
+===== Gold transformation =====
+<frozen runpy>:128: RuntimeWarning: 'dbt.cli.main' found in sys.modules after import of package 'dbt.cli', but prior to execution of 'dbt.cli.main'; this may result in unpredictable behaviour
+[0m04:11:34  Running with dbt=1.12.8
+[0m04:11:35  Registered adapter: duckdb=1.11.1
+[0m04:11:35  Found 19 models, 2 seeds, 34 data tests, 7 sources, 519 macros
+[0m04:11:35  
+[0m04:11:35  Concurrency: 1 threads (target='dev')
+[0m04:11:35  
+[0m04:11:35  1 of 5 START sql table model gold.ketepatan_voyage ............................. [RUN]
+[0m04:11:35  1 of 5 OK created sql table model gold.ketepatan_voyage ........................ [[32mOK[0m in 0.05s]
+[0m04:11:35  2 of 5 START sql table model gold.kinerja_terminal_harian ...................... [RUN]
+[0m04:11:35  2 of 5 OK created sql table model gold.kinerja_terminal_harian ................. [[32mOK[0m in 0.01s]
+[0m04:11:35  3 of 5 START sql table model gold.pengiriman_darat_harian ...................... [RUN]
+[0m04:11:35  3 of 5 OK created sql table model gold.pengiriman_darat_harian ................. [[32mOK[0m in 0.01s]
+[0m04:11:35  4 of 5 START sql table model gold.perjalanan_kontainer ......................... [RUN]
+[0m04:11:35  4 of 5 OK created sql table model gold.perjalanan_kontainer .................... [[32mOK[0m in 0.01s]
+[0m04:11:35  5 of 5 START sql table model gold.risiko_demurrage ............................. [RUN]
+[0m04:11:35  5 of 5 OK created sql table model gold.risiko_demurrage ........................ [[32mOK[0m in 0.01s]
+[0m04:11:35  
+[0m04:11:35  Finished running 5 table models in 0 hours 0 minutes and 0.18 seconds (0.18s).
+[0m04:11:35  
+[0m04:11:35  [32mCompleted successfully[0m
+[0m04:11:35  
+[0m04:11:35  Done. PASS=5 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=5
+[PASS] Gold transformation: 2.69s
+
+===== All quality tests =====
+<frozen runpy>:128: RuntimeWarning: 'dbt.cli.main' found in sys.modules after import of package 'dbt.cli', but prior to execution of 'dbt.cli.main'; this may result in unpredictable behaviour
+[0m04:11:37  Running with dbt=1.12.8
+[0m04:11:37  Registered adapter: duckdb=1.11.1
+[0m04:11:38  Found 19 models, 2 seeds, 34 data tests, 7 sources, 519 macros
+[0m04:11:38  
+[0m04:11:38  Concurrency: 1 threads (target='dev')
+[0m04:11:38  
+[0m04:11:38  1 of 34 START test accepted_values_ketepatan_voyage_status__tepat__terlambat__lebih_awal  [RUN]
+[0m04:11:38  1 of 34 PASS accepted_values_ketepatan_voyage_status__tepat__terlambat__lebih_awal  [[32mPASS[0m in 0.03s]
+[0m04:11:38  2 of 34 START test accepted_values_kinerja_terminal_harian_terminal__IDJKT__IDSUB__IDBLW__IDMAK  [RUN]
+[0m04:11:38  2 of 34 PASS accepted_values_kinerja_terminal_harian_terminal__IDJKT__IDSUB__IDBLW__IDMAK  [[32mPASS[0m in 0.01s]
+[0m04:11:38  3 of 34 START test accepted_values_terminal_berth_terminal__IDJKT__IDSUB__IDBLW__IDMAK  [RUN]
+[0m04:11:38  3 of 34 PASS accepted_values_terminal_berth_terminal__IDJKT__IDSUB__IDBLW__IDMAK  [[32mPASS[0m in 0.01s]
+[0m04:11:38  4 of 34 START test accepted_values_terminal_events_event_type__DISCHARGE__GATE_OUT  [RUN]
+[0m04:11:38  4 of 34 PASS accepted_values_terminal_events_event_type__DISCHARGE__GATE_OUT ... [[32mPASS[0m in 0.01s]
+[0m04:11:38  5 of 34 START test accepted_values_terminal_events_ukuran_ft__False__20__40 .... [RUN]
+[0m04:11:38  5 of 34 PASS accepted_values_terminal_events_ukuran_ft__False__20__40 .......... [[32mPASS[0m in 0.01s]
+[0m04:11:38  6 of 34 START test container_iso6346_manifest_container_no ..................... [RUN]
+[0m04:11:38  6 of 34 PASS container_iso6346_manifest_container_no ........................... [[32mPASS[0m in 0.01s]
+[0m04:11:38  7 of 34 START test container_iso6346_terminal_events_container_no .............. [RUN]
+[0m04:11:38  7 of 34 PASS container_iso6346_terminal_events_container_no .................... [[32mPASS[0m in 0.01s]
+[0m04:11:38  8 of 34 START test freshness_logistik .......................................... [RUN]
+[0m04:11:38  8 of 34 PASS freshness_logistik ................................................ [[32mPASS[0m in 0.01s]
+[0m04:11:38  9 of 34 START test freshness_shipping .......................................... [RUN]
+[0m04:11:38  9 of 34 PASS freshness_shipping ................................................ [[32mPASS[0m in 0.01s]
+[0m04:11:38  10 of 34 START test freshness_terminal ......................................... [RUN]
+[0m04:11:38  10 of 34 PASS freshness_terminal ............................................... [[32mPASS[0m in 0.01s]
+[0m04:11:38  11 of 34 START test not_null_ketepatan_voyage_voyage_id ........................ [RUN]
+[0m04:11:38  11 of 34 PASS not_null_ketepatan_voyage_voyage_id .............................. [[32mPASS[0m in 0.01s]
+[0m04:11:38  12 of 34 START test not_null_kinerja_terminal_harian_tanggal ................... [RUN]
+[0m04:11:38  12 of 34 PASS not_null_kinerja_terminal_harian_tanggal ......................... [[32mPASS[0m in 0.01s]
+[0m04:11:38  13 of 34 START test not_null_manifest_container_no ............................. [RUN]
+[0m04:11:38  13 of 34 PASS not_null_manifest_container_no ................................... [[32mPASS[0m in 0.01s]
+[0m04:11:38  14 of 34 START test not_null_perjalanan_kontainer_container_no ................. [RUN]
+[0m04:11:38  14 of 34 PASS not_null_perjalanan_kontainer_container_no ....................... [[32mPASS[0m in 0.01s]
+[0m04:11:38  15 of 34 START test not_null_risiko_demurrage_risiko_id ........................ [RUN]
+[0m04:11:38  15 of 34 PASS not_null_risiko_demurrage_risiko_id .............................. [[32mPASS[0m in 0.00s]
+[0m04:11:38  16 of 34 START test not_null_terminal_events_container_no ...................... [RUN]
+[0m04:11:38  16 of 34 PASS not_null_terminal_events_container_no ............................ [[32mPASS[0m in 0.01s]
+[0m04:11:38  17 of 34 START test not_null_terminal_events_event_id .......................... [RUN]
+[0m04:11:38  17 of 34 PASS not_null_terminal_events_event_id ................................ [[32mPASS[0m in 0.01s]
+[0m04:11:38  18 of 34 START test not_null_trucking_trip_id .................................. [RUN]
+[0m04:11:38  18 of 34 PASS not_null_trucking_trip_id ........................................ [[32mPASS[0m in 0.01s]
+[0m04:11:38  19 of 34 START test not_null_voyage_voyage_id .................................. [RUN]
+[0m04:11:38  19 of 34 PASS not_null_voyage_voyage_id ........................................ [[32mPASS[0m in 0.01s]
+[0m04:11:38  20 of 34 START test relationships_gudang_container_no__container_no__ref_manifest_  [RUN]
+[0m04:11:38  20 of 34 PASS relationships_gudang_container_no__container_no__ref_manifest_ ... [[32mPASS[0m in 0.01s]
+[0m04:11:38  21 of 34 START test relationships_manifest_voyage_id__voyage_id__ref_voyage_ ... [RUN]
+[0m04:11:38  21 of 34 PASS relationships_manifest_voyage_id__voyage_id__ref_voyage_ ......... [[32mPASS[0m in 0.01s]
+[0m04:11:38  22 of 34 START test relationships_terminal_berth_voyage_id__voyage_id__ref_voyage_  [RUN]
+[0m04:11:38  22 of 34 PASS relationships_terminal_berth_voyage_id__voyage_id__ref_voyage_ ... [[32mPASS[0m in 0.01s]
+[0m04:11:38  23 of 34 START test relationships_terminal_events_container_no__container_no__ref_manifest_  [RUN]
+[0m04:11:38  23 of 34 PASS relationships_terminal_events_container_no__container_no__ref_manifest_  [[32mPASS[0m in 0.01s]
+[0m04:11:38  24 of 34 START test relationships_trucking_container_no__container_no__ref_manifest_  [RUN]
+[0m04:11:38  24 of 34 PASS relationships_trucking_container_no__container_no__ref_manifest_ . [[32mPASS[0m in 0.01s]
+[0m04:11:38  25 of 34 START test tidak_negatif_pengiriman_darat_harian_utilisasi_persen ..... [RUN]
+[0m04:11:38  25 of 34 PASS tidak_negatif_pengiriman_darat_harian_utilisasi_persen ........... [[32mPASS[0m in 0.01s]
+[0m04:11:38  26 of 34 START test tidak_negatif_perjalanan_kontainer_dwelling_time_hari ...... [RUN]
+[0m04:11:38  26 of 34 PASS tidak_negatif_perjalanan_kontainer_dwelling_time_hari ............ [[32mPASS[0m in 0.01s]
+[0m04:11:38  27 of 34 START test unique_gudang_container_no ................................. [RUN]
+[0m04:11:38  27 of 34 PASS unique_gudang_container_no ....................................... [[32mPASS[0m in 0.01s]
+[0m04:11:38  28 of 34 START test unique_ketepatan_voyage_voyage_id .......................... [RUN]
+[0m04:11:38  28 of 34 PASS unique_ketepatan_voyage_voyage_id ................................ [[32mPASS[0m in 0.01s]
+[0m04:11:38  29 of 34 START test unique_manifest_container_no ............................... [RUN]
+[0m04:11:38  29 of 34 PASS unique_manifest_container_no ..................................... [[32mPASS[0m in 0.01s]
+[0m04:11:38  30 of 34 START test unique_perjalanan_kontainer_container_no ................... [RUN]
+[0m04:11:38  30 of 34 PASS unique_perjalanan_kontainer_container_no ......................... [[32mPASS[0m in 0.01s]
+[0m04:11:38  31 of 34 START test unique_risiko_demurrage_risiko_id .......................... [RUN]
+[0m04:11:38  31 of 34 PASS unique_risiko_demurrage_risiko_id ................................ [[32mPASS[0m in 0.01s]
+[0m04:11:38  32 of 34 START test unique_terminal_events_event_id ............................ [RUN]
+[0m04:11:38  32 of 34 PASS unique_terminal_events_event_id .................................. [[32mPASS[0m in 0.01s]
+[0m04:11:38  33 of 34 START test unique_trucking_trip_id .................................... [RUN]
+[0m04:11:38  33 of 34 PASS unique_trucking_trip_id .......................................... [[32mPASS[0m in 0.01s]
+[0m04:11:38  34 of 34 START test unique_voyage_voyage_id .................................... [RUN]
+[0m04:11:38  34 of 34 PASS unique_voyage_voyage_id .......................................... [[32mPASS[0m in 0.01s]
+[0m04:11:38  
+[0m04:11:38  Finished running 34 data tests in 0 hours 0 minutes and 0.33 seconds (0.33s).
+[0m04:11:38  
+[0m04:11:38  [32mCompleted successfully[0m
+[0m04:11:38  
+[0m04:11:38  Done. PASS=34 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=34
+[PASS] All quality tests: 2.84s
+[PASS] Quality gate: 34/34 tests
+[PUBLISHED STAGING] gold.perjalanan_kontainer: 255 rows
+[PUBLISHED STAGING] gold.risiko_demurrage: 81 rows
+[PUBLISHED STAGING] gold.ketepatan_voyage: 11 rows
+[PUBLISHED STAGING] gold.kinerja_terminal_harian: 22 rows
+[PUBLISHED STAGING] gold.pengiriman_darat_harian: 81 rows
+[PASS] Gold publication completed
+
+===== PIPELINE SUMMARY =====
+{
+  "status": "success",
+  "run_id": "d053ee77-9c64-4fd2-ab85-3ab82894c5b3",
+  "scenario": "normal",
+  "data_per": "2026-12-14 07:03:00",
+  "quality_tests": "34/34",
+  "publication": {
+    "status": "published",
+    "run_id": "d053ee77-9c64-4fd2-ab85-3ab82894c5b3",
+    "data_per": "2026-12-14 07:03:00",
+    "tables": {
+      "perjalanan_kontainer": 255,
+      "risiko_demurrage": 81,
+      "ketepatan_voyage": 11,
+      "kinerja_terminal_harian": 22,
+      "pengiriman_darat_harian": 81
+    }
+  },
+  "duration_seconds": 15.64,
+  "finished_at": "2026-12-14T04:11:39.725328+00:00"
+}

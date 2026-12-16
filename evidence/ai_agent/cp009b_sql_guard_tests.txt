@@ -1,0 +1,29 @@
+===== ALLOWED QUERY TESTS =====
+[PASS] Count containers: 1 result rows
+[PASS] Count risk records: 1 result rows
+[PASS] Limited query: 3 result rows
+[PASS] Group by: 2 result rows
+[PASS] CTE query: 1 result rows
+
+===== BLOCKED QUERY TESTS =====
+[PASS] Blocked DELETE: Only SELECT queries are allowed
+[PASS] Blocked DROP: Only SELECT queries are allowed
+[PASS] Blocked UPDATE: Only SELECT queries are allowed
+[PASS] Blocked Multiple statements: Only one SQL statement is allowed
+[PASS] Blocked Bronze access: Only gold schema is allowed
+[PASS] Blocked Silver access: Only gold schema is allowed
+[PASS] Blocked Ops access: Only gold schema is allowed
+[PASS] Blocked Information schema access: Only gold schema is allowed
+[PASS] Blocked Unqualified table: Only gold schema is allowed
+[PASS] Blocked SQL comment: SQL comments are not allowed
+[PASS] Blocked External file access: Function not allowed: READ_CSV
+[PASS] Blocked Unknown Gold table: Table is not allowlisted
+[PASS] Blocked Disallowed function: Function not allowed: RAND
+
+[PASS] Serving database unchanged
+
+===== SQL GUARD SUMMARY =====
+Allowed cases: 5
+Blocked cases: 13
+Passed: 18/18
+ALL SQL GUARD TESTS PASSED

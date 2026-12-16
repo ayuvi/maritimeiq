@@ -1,0 +1,302 @@
+{
+  "name": "WF5 - MaritimeIQ Data Source Onboarding",
+  "nodes": [
+    {
+      "parameters": {
+        "authentication": "basicAuth",
+        "formTitle": "MaritimeIQ - New Data Source Request",
+        "formDescription": "Submit a new data integration request for MaritimeIQ.\n\nThis form collects business requirements, source metadata,\nand data ownership information for Data Engineering review.\n\nDo not submit passwords, API keys, production credentials,\nor confidential customer data.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Source Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Business Unit",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Shipping"
+                  },
+                  {
+                    "option": "Terminal"
+                  },
+                  {
+                    "option": "Logistics"
+                  },
+                  {
+                    "option": "Finance"
+                  },
+                  {
+                    "option": "Commercial"
+                  },
+                  {
+                    "option": "Other"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Data Owner",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Owner Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Dataset Name",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Connection Type",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "REST API"
+                  },
+                  {
+                    "option": "CSV"
+                  },
+                  {
+                    "option": "Excel"
+                  },
+                  {
+                    "option": "Database"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Update Frequency",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Daily"
+                  },
+                  {
+                    "option": "Weekly"
+                  },
+                  {
+                    "option": "Monthly"
+                  },
+                  {
+                    "option": "Hourly"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Expected Update Time",
+              "placeholder": "05 : 30 WIB",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Business Purpose",
+              "fieldType": "textarea",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Dataset Columns",
+              "fieldType": "textarea",
+              "placeholder": "booking_no: string bl_no: string freight_amount: decimal currency: string",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.6,
+      "position": [
+        0,
+        0
+      ],
+      "id": "71d41374-7a4c-4261-a406-335b171c30e8",
+      "name": "Data Source Request Form",
+      "webhookId": "807cfdc0-8a35-444b-8a3d-de5329e15644"
+    },
+    {
+      "parameters": {
+        "jsCode": "const input = $input.first().json;\n\nconst requiredFields = [\n  'Source Name',\n  'Business Unit',\n  'Data Owner',\n  'Owner Email',\n  'Dataset Name',\n  'Connection Type',\n  'Update Frequency',\n  'Expected Update Time',\n  'Business Purpose',\n  'Dataset Columns'\n];\n\nconst missing = requiredFields.filter(\n  field => !String(input[field] ?? '').trim()\n);\n\nif (missing.length > 0) {\n  throw new Error(\n    'Missing required fields: ' + missing.join(', ')\n  );\n}\n\nconst get = field => String(input[field]).trim();\n\nconst email = get('Owner Email');\n\nif (!/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {\n  throw new Error('Invalid owner email address');\n}\n\nconst connectionMap = {\n  'REST API': 'rest',\n  'CSV': 'csv',\n  'Excel': 'excel',\n  'Database': 'database'\n};\n\nconst connection = connectionMap[get('Connection Type')];\n\nif (!connection) {\n  throw new Error('Unsupported connection type');\n}\n\nconst allowedUnits = [\n  'Shipping', 'Terminal', 'Logistics',\n  'Finance', 'Commercial', 'Other'\n];\n\nif (!allowedUnits.includes(get('Business Unit'))) {\n  throw new Error('Invalid business unit');\n}\n\nconst frequency = get('Update Frequency');\n\nif (!['Daily', 'Weekly', 'Monthly', 'Hourly'].includes(frequency)) {\n  throw new Error('Invalid update frequency');\n}\n\nconst updateTime = get('Expected Update Time');\n\nif (!/^([01]\\d|2[0-3]):[0-5]\\d(?:\\s+WIB)?$/i.test(updateTime)) {\n  throw new Error('Expected update time must use HH:MM WIB');\n}\n\nconst allowedTypes = [\n  'string', 'integer', 'decimal', 'float',\n  'boolean', 'date', 'timestamp', 'datetime'\n];\n\nconst columns = get('Dataset Columns')\n  .split(/\\r?\\n/)\n  .map(line => line.trim())\n  .filter(Boolean)\n  .map(line => {\n    const match = line.match(\n      /^([a-zA-Z_][a-zA-Z0-9_]*)\\s*:\\s*([a-zA-Z]+)$/\n    );\n\n    if (!match) {\n      throw new Error(\n        'Invalid column format: use column_name: type'\n      );\n    }\n\n    const name = match[1].toLowerCase();\n    const type = match[2].toLowerCase();\n\n    if (!allowedTypes.includes(type)) {\n      throw new Error('Unsupported column type: ' + type);\n    }\n\n    return {\n      nama: name,\n      tipe: type,\n      wajib: null\n    };\n  });\n\nif (columns.length === 0) {\n  throw new Error('At least one dataset column is required');\n}\n\nconst names = columns.map(column => column.nama);\n\nif (new Set(names).size !== names.length) {\n  throw new Error('Duplicate column names detected');\n}\n\nconst slug = value => value\n  .toLowerCase()\n  .replace(/[^a-z0-9]+/g, '_')\n  .replace(/^_+|_+$/g, '');\n\nconst sourceSlug = slug(get('Source Name'));\nconst datasetSlug = slug(get('Dataset Name'));\n\nif (!sourceSlug || !datasetSlug) {\n  throw new Error('Invalid source or dataset name');\n}\n\nreturn [{\n  json: {\n    request_id: 'MIQ-SRC-' + $execution.id,\n    status: 'pending_review',\n    submitted_at: new Date().toISOString(),\n    source_name: get('Source Name'),\n    source_slug: sourceSlug,\n    business_unit: get('Business Unit'),\n    data_owner: get('Data Owner'),\n    owner_email: email,\n    dataset_name: get('Dataset Name'),\n    dataset_slug: datasetSlug,\n    connection_type: connection,\n    update_frequency: frequency,\n    expected_update_time: updateTime,\n    business_purpose: get('Business Purpose'),\n    column_count: columns.length,\n    columns: columns\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        0
+      ],
+      "id": "470f3364-a633-4ea0-91fd-3d6af857d4d1",
+      "name": "Validate & Normalize Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json;\n\nconst connection = {\n  tipe: r.connection_type\n};\n\nif (r.connection_type === 'rest') {\n  connection.url = 'TBD';\n}\n\nif (r.connection_type === 'csv') {\n  connection.path = 'TBD';\n}\n\nif (r.connection_type === 'excel') {\n  connection.path = 'TBD';\n  connection.sheet = 'TBD';\n}\n\nconst contract = {\n  sumber: r.source_slug,\n  lini_bisnis: r.business_unit,\n  pemilik: r.data_owner,\n  kontak_pemilik: r.owner_email,\n  deskripsi: r.business_purpose,\n  jadwal_update:\n    r.update_frequency + ' - ' + r.expected_update_time,\n  batas_telat_jam: null,\n  dataset: [{\n    nama: r.dataset_slug,\n    tabel_bronze:\n      r.source_slug + '_' + r.dataset_slug,\n    koneksi: connection,\n    kolom: r.columns\n  }]\n};\n\nconst q = value => JSON.stringify(value);\n\nconst lines = [\n  '# MARITIMEIQ DRAFT DATA CONTRACT',\n  '# Status: PENDING REVIEW - NOT FOR INGESTION',\n  '# Request: ' + r.request_id,\n  '',\n  'sumber: ' + q(contract.sumber),\n  'lini_bisnis: ' + q(contract.lini_bisnis),\n  'pemilik: ' + q(contract.pemilik),\n  'kontak_pemilik: ' + q(contract.kontak_pemilik),\n  'deskripsi: ' + q(contract.deskripsi),\n  'jadwal_update: ' + q(contract.jadwal_update),\n  'batas_telat_jam: null # Confirm SLA with data owner',\n  '',\n  'dataset:',\n  '  - nama: ' + q(r.dataset_slug),\n  '    tabel_bronze: ' +\n    q(contract.dataset[0].tabel_bronze),\n  '    koneksi:',\n  '      tipe: ' + q(connection.tipe)\n];\n\nfor (const key of ['url', 'path', 'sheet']) {\n  if (connection[key]) {\n    lines.push('      ' + key + ': ' + q(connection[key]));\n  }\n}\n\nlines.push('    kolom:');\n\nfor (const column of r.columns) {\n  lines.push(\n    '      - nama: ' + q(column.nama),\n    '        tipe: ' + q(column.tipe),\n    '        wajib: null # Requires confirmation'\n  );\n}\n\nconst checklist = [\n  'Confirm business purpose and data ownership',\n  'Approve source access and security classification',\n  'Confirm source endpoint or file location',\n  'Validate column names and data types',\n  'Confirm primary key and dataset grain',\n  'Confirm mandatory columns and nullability',\n  'Agree freshness SLA and update schedule',\n  'Define ingestion and retry strategy',\n  'Implement data quality and dbt tests',\n  'Obtain Data Engineering approval'\n];\n\nif (r.connection_type === 'database') {\n  checklist.push(\n    'Implement and test database connector before activation'\n  );\n}\n\nreturn [{\n  json: {\n    ...r,\n    contract_filename: r.source_slug + '.draft.yaml',\n    draft_contract: contract,\n    contract_yaml: lines.join('\\n'),\n    onboarding_checklist: checklist,\n    ready_for_ingestion: false\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "b45da612-e1f1-4549-b37b-6ed8e0fe4dd6",
+      "name": "Generate Draft Data Contract"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2812166b-b8a8-4760-93f6-29e41eceb03e",
+              "name": "=subject",
+              "value": "={{ 'MaritimeIQ - Data Source Request ' + $json.request_id }}",
+              "type": "string"
+            },
+            {
+              "id": "9a9bda3d-7f17-4870-9294-0b7b070f88ab",
+              "name": "recipient",
+              "value": "dataengineering@maritimeiq.example",
+              "type": "string"
+            },
+            {
+              "id": "667059ff-c17d-471e-979d-5d04b63f4123",
+              "name": "body",
+              "value": "={{ [ 'Dear Data Engineering Team,', '', 'A new data source integration request has been submitted.', '', 'REQUEST SUMMARY', 'Request ID: ' + $json.request_id, 'Status: PENDING HUMAN REVIEW', 'Source: ' + $json.source_name, 'Business Unit: ' + $json.business_unit, 'Data Owner: ' + $json.data_owner, 'Owner Email: ' + $json.owner_email, 'Dataset: ' + $json.dataset_name, 'Connection: ' + $json.connection_type, 'Update Frequency: ' + $json.update_frequency, 'Expected Update: ' + $json.expected_update_time, 'Total Columns: ' + $json.column_count, '', 'BUSINESS PURPOSE', $json.business_purpose, '', 'DRAFT DATA CONTRACT', 'Filename: ' + $json.contract_filename, '', $json.contract_yaml, '', 'ONBOARDING CHECKLIST', ...$json.onboarding_checklist.map(   (item, index) => (index + 1) + '. ' + item ), '', 'IMPORTANT', 'This is a draft contract requiring manual review.', 'No ingestion or production deployment has been initiated.', '', 'Best regards,', 'MaritimeIQ Data Governance', 'Arunika Maritim Group - Simulation' ].join('\\n') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        672,
+        0
+      ],
+      "id": "65adfc7d-a029-43e2-810c-385b328a0ed2",
+      "name": "Format Onboarding Email"
+    },
+    {
+      "parameters": {
+        "fromEmail": "governance@maritimeiq.example",
+        "toEmail": "={{ $json.recipient }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.body }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        896,
+        0
+      ],
+      "id": "7d0c6901-7af5-4f63-9c01-8c01ed824249",
+      "name": "Send Onboarding Request",
+      "webhookId": "cc69611b-48f1-4989-a76b-6de5251b3dda"
+    },
+    {
+      "parameters": {
+        "content": "## Data Source Onboarding\n\nStructured integration requests for Data Engineering.\n- Business requirements\n- Data ownership\n- Source metadata\n- Dataset schema",
+        "height": 208,
+        "width": 304,
+        "color": "#D6C138"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -224,
+        -272
+      ],
+      "id": "c34f2c74-71b3-4657-b397-aa6cdcebf964",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Data Governance & Human Review\n\n- Validate required metadata and dataset schema.\n- Generate a draft YAML data contract.\n- Notify the Data Engineering team.\n- Require manual review before activation.\n- Prevent automatic data ingestion.",
+        "height": 208,
+        "width": 304,
+        "color": "#31B434"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        112,
+        -272
+      ],
+      "id": "41b0d033-14c1-4dd9-90b0-044ae41e5f5f",
+      "name": "Sticky Note1"
+    }
+  ],
+  "connections": {
+    "Data Source Request Form": {
+      "main": [
+        [
+          {
+            "node": "Validate & Normalize Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Normalize Request": {
+      "main": [
+        [
+          {
+            "node": "Generate Draft Data Contract",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate Draft Data Contract": {
+      "main": [
+        [
+          {
+            "node": "Format Onboarding Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Onboarding Email": {
+      "main": [
+        [
+          {
+            "node": "Send Onboarding Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Jakarta",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveExecutionProgress": false,
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "active": false
+}

@@ -1,0 +1,17 @@
+===== MARITIMEIQ API SMOKE TEST =====
+[PASS] GET /: HTTP 200
+[PASS] GET /health: HTTP 200
+[PASS] GET /status: HTTP 200
+[PASS] GET /schema: HTTP 200
+[PASS] GET /glossary: HTTP 200
+[PASS] GET /alerts/operasional: HTTP 200
+
+===== OPERATIONAL ALERT SUMMARY =====
+Snapshot: 2026-12-14 07:03:00
+Has alerts: True
+Risk records: 67
+Unique containers: 67
+Estimated cost (IDR): 47850000
+
+Endpoints passed: 6
+ALL API SMOKE TESTS PASSED

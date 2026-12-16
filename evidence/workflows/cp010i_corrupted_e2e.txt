@@ -1,0 +1,42 @@
+===== CORRUPTED DATA E2E TEST =====
+Previous publication: b6115b25-f42e-490c-b3db-fccf0c487d38
+Before SHA-256: ed47ead5ea3befa701ea84bc1b6d14044658a8dc2dc2fd54c3bf4d398ad79141
+Webhook HTTP: 200
+
+===== NEW PIPELINE EXECUTION =====
+{
+  "status": "failed",
+  "run_id": "c2277f7b-b43a-45e3-a027-4fafbd1c14b5",
+  "scenario": "rusak",
+  "data_per": "2026-12-14 07:03:00",
+  "error": "Silver quality tests failed: exit code 1",
+  "serving_available": true,
+  "publication": "blocked",
+  "duration_seconds": 11.25,
+  "finished_at": "2026-12-16T07:19:12.363472+00:00"
+}
+[PASS] New corrupted execution identified
+[PASS] Corrupted publication blocked
+
+===== TRUSTED PUBLICATION STATUS =====
+{
+  "serving_available": true,
+  "published_run_id": "b6115b25-f42e-490c-b3db-fccf0c487d38",
+  "data_per": "2026-12-14 07:03:00",
+  "published_at": "2026-12-16 10:44:54.030616+07:00",
+  "latest_pipeline_status": "failed",
+  "using_last_known_good": true,
+  "latest_pipeline_error": "Silver quality tests failed: exit code 1"
+}
+
+===== SERVING DATABASE INTEGRITY =====
+Before SHA-256: ed47ead5ea3befa701ea84bc1b6d14044658a8dc2dc2fd54c3bf4d398ad79141
+After SHA-256:  ed47ead5ea3befa701ea84bc1b6d14044658a8dc2dc2fd54c3bf4d398ad79141
+[PASS] Previous publication preserved
+[PASS] Previous snapshot preserved
+[PASS] Serving database unchanged
+[PASS] Last-Known-Good activated
+
+Elapsed seconds: 12.41
+
+ALL CORRUPTED PUBLICATION PROTECTION CHECKS PASSED

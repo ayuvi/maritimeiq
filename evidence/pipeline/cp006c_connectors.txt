@@ -1,0 +1,12 @@
+===== DATA CONNECTOR TEST =====
+[PASS] logistik_trucking: 193 rows | 7 columns | excel
+[PASS] logistik_gudang: 183 rows | 4 columns | excel
+[PASS] logistik_kapasitas: 3 rows | 2 columns | excel
+[PASS] shipping_voyages: 13 rows | 8 columns | rest
+[PASS] shipping_manifest: 258 rows | 4 columns | rest
+[PASS] terminal_events: 429 rows | 6 columns | csv
+[PASS] terminal_berth: 12 rows | 7 columns | csv
+
+Total datasets: 7
+Total records: 1091
+ALL CONNECTOR TESTS PASSED

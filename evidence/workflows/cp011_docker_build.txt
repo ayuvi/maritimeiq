@@ -1,0 +1,66 @@
+#1 [internal] load local bake definitions
+#1 reading from stdin 556B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 887B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 1.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 304B done
+#4 DONE 0.0s
+
+#5 [ 1/11] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#5 DONE 0.0s
+
+#6 [internal] load build context
+#6 transferring context: 3.53kB done
+#6 DONE 0.0s
+
+#7 [ 6/11] COPY --chown=10001:10001 app/ /app/app/
+#7 CACHED
+
+#8 [ 5/11] RUN python -m pip install --upgrade pip     && python -m pip install -r requirements-lock.txt
+#8 CACHED
+
+#9 [ 7/11] COPY --chown=10001:10001 dashboard/ /app/dashboard/
+#9 CACHED
+
+#10 [10/11] COPY --chown=10001:10001 scripts/ /app/scripts/
+#10 CACHED
+
+#11 [ 9/11] COPY --chown=10001:10001 dbt/ /app/dbt/
+#11 CACHED
+
+#12 [ 8/11] COPY --chown=10001:10001 contracts/ /app/contracts/
+#12 CACHED
+
+#13 [ 3/11] RUN groupadd --gid 10001 maritimeiq     && useradd --uid 10001 --gid 10001        --create-home maritimeiq
+#13 CACHED
+
+#14 [ 2/11] WORKDIR /app
+#14 CACHED
+
+#15 [ 4/11] COPY requirements-lock.txt .
+#15 CACHED
+
+#16 [11/11] RUN mkdir -p /app/data/source /app/data/runtime     /app/dbt/logs     && chown -R 10001:10001 /app
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:b87383f1dbf787a06ceea5ee5dd423609dfcfcf077051e398214887a15489061 done
+#17 exporting config sha256:6f035b86a04ebbf6d187f730fc055e21c8b686bc809bd1b96cc76a4025c0299c done
+#17 exporting attestation manifest sha256:2ae835e6de070595c638275b5078f5ded24c50e3e2a07d5de7b549850679b2c1 done
+#17 exporting manifest list sha256:ec75e3ceb4cbd9dce12865f2001a700d295637dbd035737b1ce1557c785ff744 done
+#17 naming to docker.io/library/maritimeiq-app:1.1.0 done
+#17 unpacking to docker.io/library/maritimeiq-app:1.1.0 done
+#17 DONE 0.0s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ maritimeiq-app:1.1.0  Built

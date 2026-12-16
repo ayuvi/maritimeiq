@@ -1,0 +1,12 @@
+===== MAILPIT CONTAINER =====
+CONTAINER ID   IMAGE                    COMMAND      CREATED          STATUS                    PORTS                                                          NAMES
+6d385bad6e63   axllent/mailpit:latest   "/mailpit"   22 seconds ago   Up 22 seconds (healthy)   127.0.0.1:1025->1025/tcp, 127.0.0.1:8025->8025/tcp, 1110/tcp   maritimeiq-mailpit
+
+===== MAILPIT WEB UI =====
+HTTP 200
+
+===== SMTP VALIDATION =====
+[PASS] SMTP connection successful
+
+===== MAILPIT IMAGE VERSION =====
+sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721

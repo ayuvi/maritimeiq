@@ -1,0 +1,13 @@
+===== OPENAI MODEL VALIDATION =====
+Configured model: gpt-6.1-terra
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+  File "/Users/muhammad.putraa/miniforge3/envs/maritimeiq/lib/python3.12/site-packages/openai/resources/models.py", line 69, in retrieve
+    return self._get(
+           ^^^^^^^^^^
+  File "/Users/muhammad.putraa/miniforge3/envs/maritimeiq/lib/python3.12/site-packages/openai/_base_client.py", line 1415, in get
+    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/muhammad.putraa/miniforge3/envs/maritimeiq/lib/python3.12/site-packages/openai/_base_client.py", line 1258, in request
+    raise self._make_status_error_from_response(err.response) from None
+openai.NotFoundError: Error code: 404 - That model does not exist

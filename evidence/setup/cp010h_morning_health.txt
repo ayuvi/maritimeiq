@@ -1,0 +1,37 @@
+===== MARITIMEIQ MORNING HEALTH CHECK =====
+Wed Dec 16 06:50:33 WIB 2026
+
+===== COLIMA =====
+time="2026-12-16T06:50:34+07:00" level=info msg="colima is running using macOS Virtualization.Framework"
+time="2026-12-16T06:50:34+07:00" level=info msg="arch: aarch64"
+time="2026-12-16T06:50:34+07:00" level=info msg="runtime: docker"
+time="2026-12-16T06:50:34+07:00" level=info msg="mountType: virtiofs"
+time="2026-12-16T06:50:34+07:00" level=info msg="docker socket: unix:///Users/muhammad.putraa/.colima/default/docker.sock"
+time="2026-12-16T06:50:34+07:00" level=info msg="containerd socket: unix:///Users/muhammad.putraa/.colima/default/containerd.sock"
+
+===== DOCKER CONTAINERS =====
+CONTAINER ID   IMAGE                            COMMAND                  CREATED        STATUS                 PORTS                                                          NAMES
+6d385bad6e63   axllent/mailpit:latest           "/mailpit"               8 hours ago    Up 8 hours (healthy)   127.0.0.1:1025->1025/tcp, 127.0.0.1:8025->8025/tcp, 1110/tcp   maritimeiq-mailpit
+7582e2911105   docker.n8n.io/n8nio/n8n:2.44.7   "tini -- /docker-ent…"   38 hours ago   Up 38 hours            127.0.0.1:5691->5678/tcp                                       maritimeiq-n8n-1
+
+===== MOCK SHIPPING API =====
+{"status":"healthy","scenario":"normal","source_available":true}
+===== FASTAPI BACKEND =====
+{"status":"healthy","serving_available":true,"data_per":"2026-12-14 07:03:00","latest_pipeline_status":"success"}
+===== STREAMLIT =====
+ok
+===== N8N =====
+{"status":"ok"}
+===== MAILPIT =====
+HTTP 200
+
+===== PUBLICATION STATUS =====
+{
+    "serving_available": true,
+    "published_run_id": "b1753fa0-6b61-4b11-83c8-d6b2d5a9a835",
+    "data_per": "2026-12-14 07:03:00",
+    "published_at": "2026-12-15 21:03:44.963442+07:00",
+    "latest_pipeline_status": "success",
+    "using_last_known_good": false,
+    "latest_pipeline_error": null
+}

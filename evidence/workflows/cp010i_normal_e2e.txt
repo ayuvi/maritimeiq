@@ -1,0 +1,26 @@
+===== NORMAL E2E TEST =====
+Previous publication: b1753fa0-6b61-4b11-83c8-d6b2d5a9a835
+Webhook authentication: headerAuth
+Webhook HTTP: 200
+[PASS] Production webhook accepted
+[PASS] New trusted publication verified
+{
+  "serving_available": true,
+  "published_run_id": "b6115b25-f42e-490c-b3db-fccf0c487d38",
+  "data_per": "2026-12-14 07:03:00",
+  "published_at": "2026-12-16 10:44:54.030616+07:00",
+  "latest_pipeline_status": "success",
+  "using_last_known_good": false,
+  "latest_pipeline_error": null
+}
+
+===== OPERATIONAL ALERTS =====
+Snapshot: 2026-12-14 07:03:00
+Alert records: 67
+Unique containers: 67
+Estimated cost IDR: 47850000
+[PASS] Alert publication matches serving data
+
+Elapsed seconds: 18.42
+
+ALL NORMAL DATA PUBLICATION CHECKS PASSED

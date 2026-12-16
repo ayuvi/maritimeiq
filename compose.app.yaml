@@ -1,0 +1,102 @@
+name: maritimeiq-docker
+
+services:
+
+  mock-shipping:
+    image: maritimeiq-app:1.1.0
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    command:
+      - python
+      - -m
+      - uvicorn
+      - app.mock_sources.shipping_api:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8001"
+
+    environment:
+      MARITIMEIQ_SCENARIO: normal
+      TZ: Asia/Jakarta
+
+    volumes:
+      - ./data/source:/app/data/source:ro
+
+    restart: unless-stopped
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  api:
+    image: maritimeiq-app:1.1.0
+
+    command:
+      - python
+      - -m
+      - uvicorn
+      - app.api.main:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8002"
+
+    env_file:
+      - .env
+
+    environment:
+      SHIPPING_API_URL: http://mock-shipping:8001
+      MARITIMEIQ_SCENARIO: normal
+      WAREHOUSE_PATH: /app/data/runtime/warehouse.duckdb
+      TZ: Asia/Jakarta
+
+    volumes:
+      - ./data/source:/app/data/source:ro
+      - maritimeiq_runtime:/app/data/runtime
+
+    ports:
+      - "127.0.0.1:8003:8002"
+
+    depends_on:
+      mock-shipping:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+  dashboard:
+    image: maritimeiq-app:1.1.0
+
+    command:
+      - streamlit
+      - run
+      - dashboard/app.py
+      - --server.address
+      - 0.0.0.0
+      - --server.port
+      - "8502"
+      - --server.headless
+      - "true"
+
+    environment:
+      MARITIMEIQ_API_URL: http://api:8002
+      TZ: Asia/Jakarta
+
+    ports:
+      - "127.0.0.1:8503:8502"
+
+    depends_on:
+      - api
+
+    restart: unless-stopped
+
+volumes:
+  maritimeiq_runtime:

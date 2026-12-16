@@ -1,0 +1,32 @@
+===== CURRENT PIPELINE STATUS =====
+{
+    "serving_available": true,
+    "published_run_id": "b6115b25-f42e-490c-b3db-fccf0c487d38",
+    "data_per": "2026-12-14 07:03:00",
+    "published_at": "2026-12-16 10:44:54.030616+07:00",
+    "latest_pipeline_status": "failed",
+    "using_last_known_good": true,
+    "latest_pipeline_error": "Bronze ingestion failed: exit code 1"
+}
+
+===== MOCK SHIPPING API HEALTH =====
+{
+    "status": "healthy",
+    "scenario": "normal",
+    "source_available": true
+}
+
+===== MOCK SHIPPING API METADATA =====
+{
+    "as_of": "2026-12-14",
+    "data_per": "2026-12-14 07:03:00",
+    "skenario": "normal",
+    "seed": 14,
+    "kontainer_contoh": "ABCU1234560",
+    "voyage": 13,
+    "manifest": 258,
+    "terminal_events": 429,
+    "terminal_berth": 12,
+    "trucking": 193,
+    "gudang": 183
+}

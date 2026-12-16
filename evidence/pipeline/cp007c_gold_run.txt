@@ -1,0 +1,22 @@
+[0m02:53:53  Running with dbt=1.12.8
+[0m02:53:53  Registered adapter: duckdb=1.11.1
+[0m02:53:53  Found 19 models, 2 seeds, 34 data tests, 7 sources, 519 macros
+[0m02:53:53  
+[0m02:53:53  Concurrency: 1 threads (target='dev')
+[0m02:53:53  
+[0m02:53:53  1 of 5 START sql table model gold.ketepatan_voyage ............................. [RUN]
+[0m02:53:53  1 of 5 OK created sql table model gold.ketepatan_voyage ........................ [[32mOK[0m in 0.07s]
+[0m02:53:53  2 of 5 START sql table model gold.kinerja_terminal_harian ...................... [RUN]
+[0m02:53:53  2 of 5 OK created sql table model gold.kinerja_terminal_harian ................. [[32mOK[0m in 0.01s]
+[0m02:53:53  3 of 5 START sql table model gold.pengiriman_darat_harian ...................... [RUN]
+[0m02:53:53  3 of 5 OK created sql table model gold.pengiriman_darat_harian ................. [[32mOK[0m in 0.02s]
+[0m02:53:53  4 of 5 START sql table model gold.perjalanan_kontainer ......................... [RUN]
+[0m02:53:53  4 of 5 OK created sql table model gold.perjalanan_kontainer .................... [[32mOK[0m in 0.01s]
+[0m02:53:53  5 of 5 START sql table model gold.risiko_demurrage ............................. [RUN]
+[0m02:53:53  5 of 5 OK created sql table model gold.risiko_demurrage ........................ [[32mOK[0m in 0.01s]
+[0m02:53:53  
+[0m02:53:53  Finished running 5 table models in 0 hours 0 minutes and 0.30 seconds (0.30s).
+[0m02:53:53  
+[0m02:53:53  [32mCompleted successfully[0m
+[0m02:53:53  
+[0m02:53:53  Done. PASS=5 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=5

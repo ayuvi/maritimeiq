@@ -1,0 +1,21 @@
+{
+    "status": "success",
+    "run_id": "32c8f109-7234-422b-88ca-249450136726",
+    "scenario": "normal",
+    "data_per": "2026-12-14 07:03:00",
+    "quality_tests": "34/34",
+    "publication": {
+        "status": "published",
+        "run_id": "32c8f109-7234-422b-88ca-249450136726",
+        "data_per": "2026-12-14 07:03:00",
+        "tables": {
+            "perjalanan_kontainer": 255,
+            "risiko_demurrage": 81,
+            "ketepatan_voyage": 11,
+            "kinerja_terminal_harian": 22,
+            "pengiriman_darat_harian": 81
+        }
+    },
+    "duration_seconds": 16.67,
+    "finished_at": "2026-12-16T07:58:57.238786+00:00"
+}

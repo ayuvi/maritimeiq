@@ -1,0 +1,9 @@
+[PASS] API health check
+Scenario: normal
+Snapshot: 2026-12-14 07:03:00
+[PASS] voyages: 13/13 records
+Sample record: {'voyage_id': 'AR001', 'kapal': 'KM Arunika Satu', 'pol': 'IDJKT', 'pod': 'IDSUB', 'etd': '2026-11-15 03:15:00', 'atd': '2026-11-15 02:15:00', 'eta': '2026-11-17 02:15:00', 'ata': '2026-11-17 04:15:00'}
+[PASS] manifest: 258/258 records
+Sample record: {'voyage_id': 'AR001', 'container_no': 'ARMU0001056', 'ukuran_ft': 20, 'bl_no': 'BL0018368'}
+
+ALL MOCK API TESTS PASSED

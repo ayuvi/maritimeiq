@@ -1,0 +1,29 @@
+# Data contract: Shipping (jadwal dan realisasi voyage + manifest kontainer)
+sumber: shipping
+lini_bisnis: Arunika Shipping
+pemilik: Tim Perencanaan Voyage
+kontak_pemilik: voyage-planning@contoh.invalid
+deskripsi: Jadwal (ETD, ETA) dan realisasi (ATD, ATA) voyage, serta daftar kontainer per voyage.
+jadwal_update: harian 05.30 WIB
+batas_telat_jam: 48
+dataset:
+  - nama: voyages
+    tabel_bronze: shipping_voyages
+    koneksi: {tipe: rest, url: "${SHIPPING_API_URL}/voyages"}
+    kolom:
+      - {nama: voyage_id, tipe: string, wajib: true}
+      - {nama: kapal, tipe: string, wajib: true}
+      - {nama: pol, tipe: string, wajib: true}
+      - {nama: pod, tipe: string, wajib: true}
+      - {nama: etd, tipe: timestamp, wajib: false}
+      - {nama: atd, tipe: timestamp, wajib: false}
+      - {nama: eta, tipe: timestamp, wajib: true}
+      - {nama: ata, tipe: timestamp, wajib: false}
+  - nama: manifest
+    tabel_bronze: shipping_manifest
+    koneksi: {tipe: rest, url: "${SHIPPING_API_URL}/manifest"}
+    kolom:
+      - {nama: voyage_id, tipe: string, wajib: true}
+      - {nama: container_no, tipe: string, wajib: true}
+      - {nama: ukuran_ft, tipe: integer, wajib: true}
+      - {nama: bl_no, tipe: string, wajib: false}

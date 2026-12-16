@@ -1,0 +1,30 @@
+# MaritimeIQ - Python Dependencies
+
+# Data Engineering
+pandas
+duckdb
+dbt-core
+dbt-duckdb
+openpyxl
+pyyaml
+
+# Backend and Integration
+fastapi
+uvicorn
+httpx
+pydantic
+python-dotenv
+python-multipart
+
+# Applied AI
+openai
+openai-agents
+sqlglot
+
+# Dashboard
+streamlit
+plotly
+
+# Testing
+pytest
+pytest-cov

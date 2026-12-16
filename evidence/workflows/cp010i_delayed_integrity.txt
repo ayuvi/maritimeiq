@@ -1,0 +1,14 @@
+===== SERVING DATABASE INTEGRITY =====
+Database: serving.duckdb
+Before SHA-256: ed47ead5ea3befa701ea84bc1b6d14044658a8dc2dc2fd54c3bf4d398ad79141
+After SHA-256:  ed47ead5ea3befa701ea84bc1b6d14044658a8dc2dc2fd54c3bf4d398ad79141
+[PASS] Serving database unchanged
+[PASS] Previous publication preserved
+[PASS] Previous snapshot preserved
+[PASS] Serving database available
+
+Latest pipeline status: failed
+Using Last-Known-Good: True
+Latest error: Bronze ingestion failed: exit code 1
+
+ALL SERVING INTEGRITY CHECKS PASSED

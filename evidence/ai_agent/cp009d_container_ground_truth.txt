@@ -1,0 +1,5 @@
+===== CONTAINER GROUND TRUTH =====
+container_no voyage_id           kapal   pol   pod        discharge_ts         gate_out_ts          gudang      tiba_gudang_ts   kosong_kembali_ts  dwelling_time_hari     status_terakhir
+ ABCU1234560     AR001 KM Arunika Satu IDJKT IDSUB 2026-11-17 15:48:00 2026-11-23 22:48:16 GDG-TAMBAKLOROK 2026-11-24 02:38:16 2026-11-26 19:33:58                6.29 kosong dikembalikan
+
+GROUND TRUTH QUERY PASSED

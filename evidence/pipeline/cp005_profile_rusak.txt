@@ -1,0 +1,180 @@
+MARITIMEIQ - RAW DATA PROFILING
+Scenario: rusak
+
+============================================================
+DATASET: shipping_voyages
+============================================================
+Rows             : 13
+Columns          : 8
+Duplicate rows   : 1
+Business key     : voyage_id
+Duplicate keys   : 1
+Null key rows    : 0
+
+Column profile:
+   column dtype  null_count  distinct_count
+voyage_id   str           0              12
+    kapal   str           0               3
+      pol   str           0               2
+      pod   str           0               3
+      etd   str           0              12
+      atd   str           0              12
+      eta   str           0              12
+      ata   str           1              11
+
+Sample records:
+voyage_id           kapal   pol   pod                 etd                 atd                 eta                 ata
+    AR001 KM Arunika Satu IDJKT IDSUB 2026-11-15 03:15:00 2026-11-15 02:15:00 2026-11-17 02:15:00 2026-11-17 04:15:00
+    AR002  KM Arunika Dua IDJKT IDMAK 2026-11-15 09:00:00 2026-11-15 09:00:00 2026-11-19 17:00:00 2026-11-20 12:00:00
+
+============================================================
+DATASET: shipping_manifest
+============================================================
+Rows             : 258
+Columns          : 4
+Duplicate rows   : 3
+Business key     : container_no
+Duplicate keys   : 3
+Null key rows    : 0
+
+Column profile:
+      column dtype  null_count  distinct_count
+   voyage_id   str           0              12
+container_no   str           0             255
+   ukuran_ft int64           0               2
+       bl_no   str           0             255
+
+Sample records:
+voyage_id container_no  ukuran_ft     bl_no
+    AR001  ARMU0001056         20 BL0018368
+    AR001  ABCU0001100         40 BL0017499
+
+============================================================
+DATASET: terminal_events
+============================================================
+Rows             : 431
+Columns          : 6
+Duplicate rows   : 6
+Business key     : event_id
+Duplicate keys   : 6
+Null key rows    : 0
+
+Column profile:
+      column dtype  null_count  distinct_count
+    event_id   str           0             425
+container_no   str           3             232
+  event_type   str           0               3
+    event_ts   str           0             423
+    terminal   str           0               4
+   ukuran_ft int64           0               3
+
+Sample records:
+event_id container_no event_type            event_ts terminal  ukuran_ft
+ EV00001  ARMU0001056  DISCHARGE 2026-11-17 15:52:00    IDSUB         20
+ EV00002  ARMU0001056   GATE_OUT 2026-12-02 00:52:10    IDSUB         20
+
+============================================================
+DATASET: terminal_berth
+============================================================
+Rows             : 12
+Columns          : 7
+Duplicate rows   : 0
+Business key     : voyage_id, terminal
+Duplicate keys   : 1
+Null key rows    : 0
+
+Column profile:
+    column dtype  null_count  distinct_count
+ voyage_id   str           0              11
+  terminal   str           0               3
+   dermaga   str           0               5
+ sandar_ts   str           0              12
+  tolak_ts   str           0              12
+box_dimuat int64           0               8
+teu_dimuat int64           0              10
+
+Sample records:
+voyage_id terminal dermaga           sandar_ts            tolak_ts  box_dimuat  teu_dimuat
+    AR001    IDSUB      D3 2026-11-17 05:15:00 2026-11-18 02:15:00          26          32
+    AR002    IDMAK      D3 2026-11-20 13:00:00 2026-11-21 09:00:00          22          31
+
+============================================================
+DATASET: logistik_trucking
+============================================================
+Rows             : 193
+Columns          : 7
+Duplicate rows   : 3
+Business key     : trip_id
+Duplicate keys   : 4
+Null key rows    : 0
+
+Column profile:
+      column dtype  null_count  distinct_count
+     trip_id   str           0             189
+container_no   str           1             188
+      gudang   str           0               3
+   plat_truk   str           0             189
+jadwal_antar   str           0             188
+aktual_antar   str           4             185
+      status   str           0               2
+
+Sample records:
+trip_id container_no       gudang  plat_truk        jadwal_antar        aktual_antar status
+TR00001  ARMU0001056   GDG-CAKUNG B 5626 UDN 2026-12-02 05:52:10 2026-12-02 06:48:10   TIBA
+TR00002  ABCU0001100 GDG-GEDANGAN B 3179 KXA 2026-11-30 22:00:46 2026-11-30 23:43:46   TIBA
+
+============================================================
+DATASET: logistik_gudang
+============================================================
+Rows             : 183
+Columns          : 4
+Duplicate rows   : 0
+Business key     : container_no
+Duplicate keys   : 0
+Null key rows    : 0
+
+Column profile:
+           column dtype  null_count  distinct_count
+     container_no   str           0             183
+           gudang   str           0               3
+          tiba_ts   str           0             183
+kosong_kembali_ts   str          52             131
+
+Sample records:
+container_no       gudang             tiba_ts   kosong_kembali_ts
+ ARMU0001056   GDG-CAKUNG 2026-12-02 06:48:10 2026-12-04 17:45:43
+ ABCU0001100 GDG-GEDANGAN 2026-11-30 23:43:46 2026-12-03 16:00:16
+
+============================================================
+DATASET: logistik_kapasitas
+============================================================
+Rows             : 3
+Columns          : 2
+Duplicate rows   : 0
+Business key     : gudang
+Duplicate keys   : 0
+Null key rows    : 0
+
+Column profile:
+       column dtype  null_count  distinct_count
+       gudang   str           0               3
+kapasitas_box int64           0               3
+
+Sample records:
+      gudang  kapasitas_box
+  GDG-CAKUNG             80
+GDG-GEDANGAN             60
+
+===== DATA PROFILING SUMMARY =====
+           dataset  rows  columns  duplicate_rows  duplicate_keys  null_cells
+  shipping_voyages    13        8               1               1           1
+ shipping_manifest   258        4               3               3           0
+   terminal_events   431        6               6               6           3
+    terminal_berth    12        7               0               1           0
+ logistik_trucking   193        7               3               4           5
+   logistik_gudang   183        4               0               0          52
+logistik_kapasitas     3        2               0               0           0
+
+Total datasets: 7
+Total rows: 1093
+Data profiling completed.

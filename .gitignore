@@ -1,0 +1,48 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# IDE and operating system
+.DS_Store
+__MACOSX/
+.vscode/
+.idea/
+
+# Generated data and databases
+data/source/*
+data/runtime/*
+!data/source/.gitkeep
+!data/runtime/.gitkeep
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+*.sqlite3
+
+# dbt generated artifacts
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+
+# Runtime logs
+*.log
+logs/
+
+# Original instructor materials
+reference/instructor/
+
+# Private evidence
+evidence/private/

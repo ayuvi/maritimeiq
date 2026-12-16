@@ -1,0 +1,27 @@
+2026-12-16 14:37:48.463 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+===== DASHBOARD V1.1 VALIDATION =====
+[PASS] Dashboard baseline metrics verified
+[PASS] Dashboard runtime validation
+
+===== RENDERED METRICS =====
+Unique Containers: 255
+Alerted Containers: 67
+Estimated D&D Cost: Rp47.850.000
+Voyage Punctuality: 45.45%
+Container Volume (TEU): 396
+Near Free Time (0-2 days): 40
+Overdue Risk Records: 27
+Delayed Voyages: 6 / 11
+Total Risk Records: 81
+Alert Records: 67
+Estimated Alert Cost: Rp47.850.000
+Estimated Demurrage: Rp4.500.000
+Estimated Detention: Rp43.350.000
+Detention Share: 90.6%
+Latest Pipeline: SUCCESS
+Last-Known-Good: STANDBY
+Serving Availability: AVAILABLE
+Data Source: Published Gold
+Quality Gate: PASSED
+
+ALL DASHBOARD VALIDATIONS PASSED

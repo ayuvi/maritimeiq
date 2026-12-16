@@ -1,0 +1,12 @@
+===== DELAYED SCENARIO PREFLIGHT =====
+[PASS] Mock API running in delayed scenario
+
+===== CROSS-SOURCE CONSISTENCY =====
+skenario: API=telat | FILE=telat
+[PASS] skenario matches
+data_per: API=2026-12-14 07:03:00 | FILE=2026-12-14 07:03:00
+[PASS] data_per matches
+seed: API=14 | FILE=14
+[PASS] seed matches
+
+ALL DELAYED SOURCE VALIDATIONS PASSED

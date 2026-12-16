@@ -1,0 +1,132 @@
+{
+  "name": "WF3 - MaritimeIQ Executive AI Gateway",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "lastNode"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "67c9226e-2cdb-4639-94b3-e7d6378bebb4",
+      "name": "Executive Chat",
+      "webhookId": "f1827532-b954-4c81-b444-ca4829504635"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://api:8002/agent",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ {\n  question: $json.chatInput\n} }}",
+        "options": {
+          "timeout": 130000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "e9d47837-9998-4c28-815f-66feb004f1fb",
+      "name": "Call MaritimeIQ AI"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4982dfd8-2221-4135-8d77-415b23f0b7cb",
+              "name": "output",
+              "value": "={{ $json.answer }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "531c935c-162c-4fd8-b87c-e03b81774fc9",
+      "name": "Format AI Answer"
+    },
+    {
+      "parameters": {
+        "content": "## Executive AI Gateway\nProvides natural-language business intelligence for CEO, COO and CFO.\n\n- Financial exposure\n- Operational performance\n- Management priorities",
+        "height": 192,
+        "width": 304,
+        "color": "#F0DF75"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -400,
+        -288
+      ],
+      "id": "2d4a52ec-1dc3-4969-a1f4-32ff0ca26e3f",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Trusted AI Architecture\nPython AI Agent via FastAPI.\n\n- Validated Gold data\n- SQL Guard protection\n- Read-only access\n- Snapshot transparency\n- AI evaluation: 10/10",
+        "height": 192,
+        "width": 304,
+        "color": "#90F4D6"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -288
+      ],
+      "id": "7266824d-0fe3-4813-a0a2-8b6a45dd843e",
+      "name": "Sticky Note1"
+    }
+  ],
+  "connections": {
+    "Executive Chat": {
+      "main": [
+        [
+          {
+            "node": "Call MaritimeIQ AI",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call MaritimeIQ AI": {
+      "main": [
+        [
+          {
+            "node": "Format AI Answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Jakarta",
+    "saveDataErrorExecution": "all",
+    "saveDataSuccessExecution": "all",
+    "saveManualExecutions": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
+  },
+  "active": false
+}

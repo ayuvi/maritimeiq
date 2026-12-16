@@ -1,0 +1,20 @@
+# TEMPLATE data contract sumber baru. Salin ke contracts/<nama_sumber>.yaml, ganti semua ISI_...
+# Berkas yang namanya diawali "_" tidak dibaca pipeline.
+sumber: ISI_NAMA_SUMBER                 # huruf kecil, tanpa spasi (dipakai sebagai nama di status pipeline)
+lini_bisnis: ISI_LINI_BISNIS
+pemilik: ISI_NAMA_TIM_PEMILIK           # satu tim yang bertanggung jawab atas data ini
+kontak_pemilik: ISI_KONTAK@contoh.invalid
+deskripsi: ISI_ISI_DATA_SINGKAT
+jadwal_update: ISI_JADWAL               # contoh: harian 05.30 WIB
+batas_telat_jam: 48                     # lewat dari ini sumber dianggap telat
+dataset:
+  - nama: ISI_NAMA_DATASET
+    tabel_bronze: ISI_NAMA_TABEL_BRONZE # dibuat otomatis di schema bronze
+    # Pilih SATU koneksi (hapus sisanya):
+    koneksi: {tipe: csv, path: ISI_FOLDER/ISI_FILE.csv}                                   # path relatif ke folder sumber
+    # koneksi: {tipe: excel, path: ISI_FOLDER/ISI_FILE.xlsx, sheet: ISI_SHEET}
+    # koneksi: {tipe: rest, url: "${ISI_NAMA_ENV_URL}/ISI_PATH"}                          # ${...} dibaca dari environment
+    # koneksi: {tipe: db, dsn: "sqlite:///ISI_PATH.db", query: "SELECT ISI_KOLOM FROM ISI_TABEL"}
+    kolom:
+      - {nama: ISI_KOLOM_KUNCI, tipe: string, wajib: true}
+      - {nama: ISI_KOLOM_LAIN, tipe: string, wajib: false}

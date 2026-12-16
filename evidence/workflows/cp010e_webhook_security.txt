@@ -1,0 +1,9 @@
+===== TEST 1: NO AUTHENTICATION =====
+HTTP: 403
+[PASS] Unauthorized request rejected
+
+===== TEST 2: INVALID PUBLICATION =====
+HTTP: 500
+[PASS] Invalid publication rejected
+
+ALL WEBHOOK SECURITY TESTS PASSED

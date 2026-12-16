@@ -1,0 +1,47 @@
+===== AVAILABLE SCHEMAS =====
+schema_name
+     bronze
+        ops
+        ref
+     silver
+
+===== SILVER TABLES =====
+silver.gudang: 183 rows
+silver.gudang_diperiksa: 183 rows
+silver.kapasitas_gudang: 3 rows
+silver.karantina: 23 rows
+silver.manifest: 255 rows
+silver.manifest_diperiksa: 258 rows
+silver.terminal_berth: 11 rows
+silver.terminal_berth_diperiksa: 12 rows
+silver.terminal_events: 417 rows
+silver.terminal_events_diperiksa: 429 rows
+silver.trucking: 187 rows
+silver.trucking_diperiksa: 193 rows
+silver.voyage: 12 rows
+silver.voyage_diperiksa: 13 rows
+
+===== QUARANTINE STRUCTURE =====
+column_name column_type null  key default extra
+     sumber     VARCHAR  YES None    None  None
+      kunci     VARCHAR  YES None    None  None
+     alasan     VARCHAR  YES None    None  None
+
+===== QUARANTINE TOTAL =====
+ total_quarantine
+               23
+
+===== QUARANTINE SAMPLE =====
+           sumber       kunci                         alasan
+ shipping_voyages       AR005             duplikat voyage_id
+shipping_manifest ARMU0008641          duplikat container_no
+shipping_manifest ARMU0012153          duplikat container_no
+shipping_manifest ARNU0013488          duplikat container_no
+  terminal_events     EV00373              duplikat event_id
+  terminal_events     EV90002            container_no kosong
+  terminal_events     EV90006 check digit container_no salah
+  terminal_events     EV90001            container_no kosong
+  terminal_events     EV00077              duplikat event_id
+  terminal_events     EV00157              duplikat event_id
+
+ALL SILVER STRUCTURAL VALIDATIONS PASSED

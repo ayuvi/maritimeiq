@@ -1,0 +1,211 @@
+{
+  "name": "WF2 - MaritimeIQ Operational Risk Alerts",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e7df4e10-376f-4c14-9944-6125308d6d66",
+      "name": "Manual Test"
+    },
+    {
+      "parameters": {
+        "url": "http://api:8002/alerts/operasional",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        224,
+        0
+      ],
+      "id": "a4f2714f-6d63-447b-abee-c6c62e50b250",
+      "name": "Get Operational Alerts"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "38a7203e-e0b7-4388-81bc-2102d921761f",
+              "leftValue": "={{ $json.has_alerts }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        672,
+        0
+      ],
+      "id": "e9a0b355-b475-4b20-b25c-444d436ad4f5",
+      "name": "Has Alerts?"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6659d947-6030-46d5-a990-4732a6948f79",
+              "name": "=message",
+              "value": "={{ [   '⚠️ MARITIMEIQ - OPERATIONAL RISK ALERT',   '',   'Data snapshot: ' + $json.data_per + ' WIB',   '',   'RISK SUMMARY',   'Alert records: ' + $json.total_alerts,   'Unique containers: ' + $json.unique_containers,   'Free time 0-2 days: ' +     new Set($json.alerts.filter(a =>       a.hari_tersisa >= 0 &&       a.hari_tersisa <= 2     ).map(a => a.container_no)).size,   'Overdue risk records: ' +     $json.alerts.filter(a =>       a.hari_tersisa < 0     ).length,   '',   'FINANCIAL EXPOSURE',   'Demurrage: Rp' +     $json.alerts.filter(a =>       a.jenis_risiko === 'demurrage'     ).reduce((s,a) =>       s + Number(a.estimasi_biaya_rp || 0), 0     ).toLocaleString('id-ID'),   'Detention: Rp' +     $json.alerts.filter(a =>       a.jenis_risiko === 'detention'     ).reduce((s,a) =>       s + Number(a.estimasi_biaya_rp || 0), 0     ).toLocaleString('id-ID'),   'Total: Rp' +     Number($json.total_estimated_cost_rp)       .toLocaleString('id-ID'),   '',   'TOP 5 OVERDUE RISK RECORDS',   ...$json.alerts.filter(a =>     a.hari_tersisa < 0   ).slice(0,5).map((a,i) =>     (i+1) + '. ' + a.container_no +     ' | ' + a.jenis_risiko +     ' | ' + Math.abs(a.hari_tersisa) +     ' days overdue | Rp' +     Number(a.estimasi_biaya_rp || 0)       .toLocaleString('id-ID')   ),   '',   'ACTION REQUIRED',   'Operations: review overdue containers.',   'Logistics: prioritize empty returns.',   '',   'Source: MaritimeIQ validated Gold data.',   'Synthetic estimates - not actual invoices.' ].join('\\n') }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        896,
+        -96
+      ],
+      "id": "77b9ab25-87ab-4786-a828-d7bcf46c490e",
+      "name": "Format Risk Message"
+    },
+    {
+      "parameters": {
+        "chatId": "REPLACE_WITH_TELEGRAM_CHAT_ID",
+        "text": "={{ $json.message }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1120,
+        -96
+      ],
+      "id": "6228cbb6-e965-4ead-8112-df572faae427",
+      "name": "Send Operational Alert",
+      "webhookId": "88bb7c81-2e41-41a3-8fa2-778f84f7c6ff"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "maritimeiq/alerts/run",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        32,
+        256
+      ],
+      "id": "4af3f514-ac93-4485-8dff-4c2422284834",
+      "name": "Alerts Webhook",
+      "webhookId": "ea6cc66c-2314-4c64-a7a6-9bee4b06439c"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nconst webhookExecuted =\n  $('Alerts Webhook').isExecuted;\n\nif (!webhookExecuted) {\n  return items;\n}\n\nconst request =\n  $('Alerts Webhook').first().json.body ?? {};\n\nif (request.source !== 'WF1') {\n  throw new Error('Invalid alert source');\n}\n\nif (!request.published_run_id || !request.data_per) {\n  throw new Error('Missing publication metadata');\n}\n\nfor (const item of items) {\n  const data = item.json;\n\n  if (\n    request.published_run_id !== data.published_run_id\n  ) {\n    throw new Error('Publication run ID mismatch');\n  }\n\n  if (request.data_per !== data.data_per) {\n    throw new Error('Data snapshot mismatch');\n  }\n}\n\nreturn items;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "id": "7dd69001-6d4d-4861-b025-f6cd1ee3d149",
+      "name": "Validate Publication"
+    }
+  ],
+  "connections": {
+    "Manual Test": {
+      "main": [
+        [
+          {
+            "node": "Get Operational Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Operational Alerts": {
+      "main": [
+        [
+          {
+            "node": "Validate Publication",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Has Alerts?": {
+      "main": [
+        [
+          {
+            "node": "Format Risk Message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Risk Message": {
+      "main": [
+        [
+          {
+            "node": "Send Operational Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Alerts Webhook": {
+      "main": [
+        [
+          {
+            "node": "Get Operational Alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Publication": {
+      "main": [
+        [
+          {
+            "node": "Has Alerts?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false
+}

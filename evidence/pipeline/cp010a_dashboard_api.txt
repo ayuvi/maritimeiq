@@ -1,0 +1,113 @@
+===== DASHBOARD DATA VALIDATION =====
+{
+  "publication": {
+    "run_id": "9590cb43-7a6d-4449-9e78-c72c5ffd0956",
+    "data_per": "2026-12-14 07:03:00",
+    "published_at": "2026-12-14T14:18:55.709668+07:00"
+  },
+  "containers": {
+    "total_containers": 255,
+    "total_teu": 396
+  },
+  "risks": {
+    "risk_records": 81,
+    "unique_containers": 81,
+    "alerted_containers": 67,
+    "estimated_cost_rp": 47850000
+  },
+  "risk_breakdown": [
+    {
+      "jenis_risiko": "demurrage",
+      "status": "lewat free time",
+      "risk_records": 6,
+      "estimated_cost_rp": 4500000
+    },
+    {
+      "jenis_risiko": "demurrage",
+      "status": "mendekati",
+      "risk_records": 23,
+      "estimated_cost_rp": 0
+    },
+    {
+      "jenis_risiko": "detention",
+      "status": "lewat free time",
+      "risk_records": 21,
+      "estimated_cost_rp": 43350000
+    },
+    {
+      "jenis_risiko": "detention",
+      "status": "mendekati",
+      "risk_records": 31,
+      "estimated_cost_rp": 0
+    }
+  ],
+  "voyage": {
+    "total_voyages": 11,
+    "on_time": 5,
+    "on_time_percent": 45.45
+  },
+  "terminal": [
+    {
+      "terminal": "IDMAK",
+      "total_boxes": 122,
+      "total_teu": 201
+    },
+    {
+      "terminal": "IDSUB",
+      "total_boxes": 66,
+      "total_teu": 94
+    },
+    {
+      "terminal": "IDBLW",
+      "total_boxes": 42,
+      "total_teu": 63
+    }
+  ],
+  "warehouse": [
+    {
+      "gudang": "GDG-GEDANGAN",
+      "max_utilisasi_persen": 33.3
+    },
+    {
+      "gudang": "GDG-TAMBAKLOROK",
+      "max_utilisasi_persen": 24.3
+    },
+    {
+      "gudang": "GDG-CAKUNG",
+      "max_utilisasi_persen": 23.8
+    }
+  ],
+  "container_status": [
+    {
+      "status_terakhir": "kosong dikembalikan",
+      "total": 131
+    },
+    {
+      "status_terakhir": "di gudang",
+      "total": 52
+    },
+    {
+      "status_terakhir": "di terminal",
+      "total": 43
+    },
+    {
+      "status_terakhir": "di kapal",
+      "total": 23
+    },
+    {
+      "status_terakhir": "di jalan ke gudang",
+      "total": 4
+    },
+    {
+      "status_terakhir": "kapal sudah tiba",
+      "total": 2
+    }
+  ]
+}
+
+[PASS] Container KPI
+[PASS] Risk KPI
+[PASS] Estimated cost KPI
+[PASS] Voyage KPI
+[PASS] Terminal KPI
+ALL DASHBOARD DATA VALIDATIONS PASSED
